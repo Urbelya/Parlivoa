@@ -1,6 +1,11 @@
 # Déploiement
 
-> ⚠️ **Ne pas déployer publiquement sans l'accord du propriétaire du projet.** Rien n'a été déployé.
+> ⚠️ **Ne pas déployer publiquement sans l'accord du propriétaire du projet.**
+>
+> **État actuel (décembre 2026)** : publiée sur GitHub Pages avec l'accord du propriétaire, par
+> `.github/workflows/deploy.yml` (à chaque push sur `main`, après tests et build) :
+> https://urbelya.github.io/Parlivoa/ — page marquée `noindex`, sans compte ni collecte.
+> Traductions népalaises/tibétaines encore automatiques (badge « AUTO »).
 
 L'application est un site statique : le dossier `dist/` produit par `npm run build` suffit.
 Le routeur utilise le hash (`#/…`) : aucune règle de réécriture n'est nécessaire.

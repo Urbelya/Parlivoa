@@ -66,7 +66,7 @@ const fr = {
   scene: {
     objectives: 'Objectifs de la scène', start: 'Entrer', pause: 'Pause', resume: 'Reprendre', replayLine: 'Réécouter la phrase', slow: 'Lentement', translation: 'Traduction', yourTurn: 'À toi de répondre !',
     writeInstead: 'Écrire ma réponse', chooseInstead: 'Choisir une réponse', send: 'Envoyer', hint: 'Indice de Momo', askRepeat: 'Pardon ? Vous pouvez répéter ?',
-    pay: 'Paie le montant demandé', tapCoins: 'Touche les pièces pour payer.', yourPayment: 'Ton paiement : {{amount}}', reset: 'Reprendre les pièces', givePay: 'Donner', notRight: 'Ce n’est pas le bon montant.',
+    pay: 'Paie le montant demandé', tapCoins: 'Touche les pièces ou les billets pour payer.', yourPayment: 'Ton paiement : {{amount}}', reset: 'Reprendre les pièces', givePay: 'Donner', notRight: 'Ce n’est pas le bon montant.',
     summaryTitle: 'Scène réussie !', expressions: 'Expressions rencontrées', successes: 'Réponses réussies', errors: 'Erreurs et explications', toReview: 'À réviser', xpEarned: 'Gagné : {{xp}} XP · {{shards}} Éclats',
     firstTry: 'Réussi du premier coup : {{ok}} sur {{total}}', unaided: 'Conversation réalisée sans aide !', playVariant: 'Essayer une variante', again: 'Rejouer', exit: 'Quitter la scène', you: 'Toi', narrator: 'Narration', tapToContinue: 'Touche pour continuer',
     stage: 'Scène animée : {{title}}',

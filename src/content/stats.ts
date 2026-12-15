@@ -2,7 +2,7 @@
 import { VOCAB } from './vocab';
 import { NOTES } from './notes';
 import { LESSONS, CHAPTERS } from './lessons';
-import { BAKERY_1, BAKERY_2 } from './scenes/bakery';
+import { ALL_SCENES } from './scenes';
 import { MISSIONS } from './missions';
 import type { HelpLocale, TranslationStatus, Translations } from './types';
 
@@ -33,7 +33,7 @@ export function allTranslations(): TrRow[] {
     }
   }
   for (const c of CHAPTERS) add(`${c.id}.title`, c.title.fr, c.title.tr);
-  for (const s of [BAKERY_1, BAKERY_2]) {
+  for (const s of ALL_SCENES) {
     add(`${s.id}.title`, s.title.fr, s.title.tr);
     for (const n of s.nodes) {
       if (n.type === 'line') add(`${s.id}/${n.id}`, n.fr, n.tr);

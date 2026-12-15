@@ -68,7 +68,7 @@ const ne: Messages = {
   scene: {
     objectives: 'दृश्यका उद्देश्य', start: 'भित्र जानुहोस्', pause: 'रोक्नुहोस्', resume: 'जारी राख्नुहोस्', replayLine: 'वाक्य फेरि सुन्नुहोस्', slow: 'बिस्तारै', translation: 'अनुवाद', yourTurn: 'अब तपाईंको पालो!',
     writeInstead: 'मेरो उत्तर लेख्नुहोस्', chooseInstead: 'उत्तर छान्नुहोस्', send: 'पठाउनुहोस्', hint: 'मोमोको सङ्केत', askRepeat: 'Pardon ? Vous pouvez répéter ? (माफ गर्नुहोस्, फेरि भन्नुहुन्छ?)',
-    pay: 'मागिएको रकम तिर्नुहोस्', tapCoins: 'तिर्न सिक्काहरू छुनुहोस्।', yourPayment: 'तपाईंको भुक्तानी: {{amount}}', reset: 'सिक्का फिर्ता लिनुहोस्', givePay: 'दिनुहोस्', notRight: 'यो सही रकम होइन।',
+    pay: 'मागिएको रकम तिर्नुहोस्', tapCoins: 'तिर्न सिक्का वा नोटहरू छुनुहोस्।', yourPayment: 'तपाईंको भुक्तानी: {{amount}}', reset: 'सिक्का फिर्ता लिनुहोस्', givePay: 'दिनुहोस्', notRight: 'यो सही रकम होइन।',
     summaryTitle: 'दृश्य सफल!', expressions: 'भेटिएका अभिव्यक्ति', successes: 'सही उत्तरहरू', errors: 'गल्ती र व्याख्या', toReview: 'दोहोर्‍याउनुपर्ने', xpEarned: 'कमाइ: {{xp}} XP · {{shards}} टुक्रा',
     firstTry: 'पहिलो प्रयासमै सही: {{total}} मध्ये {{ok}}', unaided: 'सहयोगबिना पूरा कुराकानी!', playVariant: 'अर्को रूप खेल्नुहोस्', again: 'फेरि खेल्नुहोस्', exit: 'दृश्य छोड्नुहोस्', you: 'तपाईं', narrator: 'वर्णन', tapToContinue: 'जारी राख्न छुनुहोस्',
     stage: 'एनिमेटेड दृश्य: {{title}}',

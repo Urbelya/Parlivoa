@@ -4,22 +4,23 @@ Légende : 🔴 bloquant pour une bêta publique · 🟠 important · 🟢 amél
 
 ## Avant toute bêta publique (Palier 2)
 
-- 🔴 **Relecture humaine des traductions** népalaises et tibétaines (286 éléments de contenu + interface).
+- 🔴 **Relecture humaine des traductions** népalaises et tibétaines (273 éléments de contenu × 2 langues + interface).
   Procédure : docs/TRANSLATION_GUIDE.md ; vue de relecture : Profil › Contenus et traductions.
 - 🔴 **Test sur de vrais iPhone** (Safari, installation sur l'écran d'accueil, hors ligne, micro,
   synthèse vocale française, persistance après plusieurs jours). Checklist : docs/IPHONE.md.
 - 🔴 **Logo** : la pièce jointe annoncée n'a pas été reçue. Remplacer le logo de substitution par le
   logo officiel (src/art/logo/mark.ts puis `npm run icons`) ou valider le logo actuel.
 - 🔴 Vérification juridique du nom « Parlivoa » et du logo (marques, domaine) ; relecture de la page Confidentialité.
-- 🟠 **Enregistrements audio humains** (63 éléments, script : docs/recording-script.csv ; procédure : docs/AUDIO.md).
-- 🟠 Relecture pédagogique des 3 leçons et de la scène par un·e enseignant·e de FLE.
+- 🟠 **Enregistrements audio humains** (108 éléments, script : docs/recording-script.csv ; procédure : docs/AUDIO.md).
+- 🟠 Relecture pédagogique des 5 leçons et des 4 scènes du chapitre 1 par un·e enseignant·e de FLE.
 - 🟠 Tests d'utilisabilité avec 5 à 10 personnes de chaque communauté (népalophones, tibétophones).
 - 🟠 Choix d'hébergement et déploiement **avec accord du propriétaire** (docs/DEPLOY.md).
 
 ## Contenu
 
-- 🟠 Chapitre 1 : leçons « gare » (demander son chemin) et « café » (commander une boisson) + scènes
-  associées (nouveaux décors SVG ; le moteur de scènes est prêt).
+- ✅ Chapitre 1 complet : leçons 4 « café » et 5 « gare » + scènes avec Karim et Inès (décembre 2026).
+- 🟢 Variantes des scènes du café et de la gare (autre jour, autres formulations), comme pour la boulangerie.
+- 🟢 Prix des billets de train : prix d'exercice (20 € / 40 €), pas des tarifs réels — à garder ainsi ou à expliquer.
 - 🟠 Exercices d'alphabet latin pour les personnes qui ne le lisent pas (`latinAlphabet: 'no'`).
 - 🟢 Chapitres 2 à 5 (actuellement verrouillés et affichés « en préparation »).
 - 🟢 Variétés du tibétain : adapter les explications selon `tibetanVariety` après relecture.

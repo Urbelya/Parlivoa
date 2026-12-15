@@ -51,6 +51,32 @@ neutre	Ça fait…
 neutre	un euro
 neutre	des centimes
 neutre	Voilà
+neutre	Vous désirez ?
+neutre	un café
+neutre	un thé
+neutre	un chocolat chaud
+neutre	un jus d’orange
+neutre	de l’eau
+neutre	Je prends…
+neutre	du sucre
+neutre	avec
+neutre	sans
+neutre	sur place
+neutre	à emporter
+neutre	L’addition, s’il vous plaît.
+neutre	Où est… ?
+neutre	un billet
+neutre	le train
+neutre	le quai
+neutre	le numéro
+neutre	pour
+neutre	un aller simple
+neutre	un aller-retour
+neutre	à gauche
+neutre	à droite
+neutre	tout droit
+neutre	les toilettes
+neutre	À quelle heure ?
 camille	Bonjour ! Qu’est-ce que je vous sers ?
 camille	Très bien. Ce sera tout ?
 camille	Un croissant, voilà !
@@ -61,8 +87,29 @@ camille	Bonjour ! Ah, c’est vous ! Vous désirez ?
 camille	Voilà. Et avec ceci ?
 camille	Alors… ça fait {total}.
 camille	Merci beaucoup ! Bonne journée !
+karim	Bonjour ! Vous désirez ?
+karim	Très bien. Avec du sucre ?
+karim	Sur place ou à emporter ?
+karim	Voilà !
+karim	Bien sûr. Ça fait {total}, s’il vous plaît.
+karim	Merci beaucoup ! Bonne journée !
+karim	Au revoir, à bientôt !
+ines	Bonjour ! Je peux vous aider ?
+ines	Pour Lyon, très bien. Un aller simple ou un aller-retour ?
+ines	Voilà votre billet. Ça fait {total}, s’il vous plaît.
+ines	Merci. Le train part à dix heures, quai numéro sept.
+ines	Oui. Le quai numéro sept, c’est à gauche, après le café.
+ines	Je vous en prie. Bon voyage !
 neutre	Je ne comprends pas.
 neutre	Bonjour, merci, au revoir.
 neutre	Je m’appelle Momo. J’ai trente ans.
 neutre	Ça fait un euro vingt.
 neutre	Bonjour, je voudrais une baguette, s’il vous plaît.
+neutre	Bonjour ! Vous désirez ?
+neutre	Sur place ou à emporter ?
+neutre	Ça fait deux euros cinquante.
+neutre	Je prends un thé, sans sucre, s’il vous plaît.
+neutre	C’est à droite.
+neutre	Quai numéro sept.
+neutre	Ça fait vingt euros.
+neutre	Bonjour, un billet pour Lyon, s’il vous plaît.

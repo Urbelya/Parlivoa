@@ -26,7 +26,7 @@ export interface CharacterProfile {
   look: PersonLook;
 }
 
-/** Personnages adultes récurrents, diversifiés, sans caricature. Seuls Camille et Thomas apparaissent déjà en scène. */
+/** Personnages adultes récurrents, diversifiés, sans caricature. */
 export const CHARACTERS: Record<CharacterProfile['id'], CharacterProfile> = {
   camille: {
     id: 'camille', name: 'Camille', role: { fr: 'Boulangère', tr: m('बेकरी पसले', 'བག་ལེབ་ཚོང་མ།') },
@@ -62,5 +62,15 @@ export const CHARACTERS: Record<CharacterProfile['id'], CharacterProfile> = {
     id: 'daniel', name: 'Daniel', role: { fr: 'Conducteur de bus', tr: m('बस चालक', 'རླངས་འཁོར་ཁ་ལོ་བ།') },
     voice: { pitch: 0.8, rate: 1, prefer: 'male' },
     look: { skin: '#A86B47', skinShade: '#8E5737', hair: '#2B2B2B', hairStyle: 'bald', outfit: '#1B3558', outfitShade: '#10233F', accent: '#F5C04A', beard: true, cap: '#10233F' },
+  },
+  karim: {
+    id: 'karim', name: 'Karim', role: { fr: 'Serveur au café du parc', tr: m('पार्कको क्याफेमा वेटर', 'གླིང་ག་ཇ་ཁང་གི་ཞབས་ཞུ་བ།') },
+    voice: { pitch: 0.95, rate: 1, prefer: 'male' },
+    look: { skin: '#B07A55', skinShade: '#96643F', hair: '#1E1A1A', hairStyle: 'curly', outfit: '#FFF8EE', outfitShade: '#E7D3AE', accent: '#0D9997', apron: '#10233F', beard: true },
+  },
+  ines: {
+    id: 'ines', name: 'Inès', role: { fr: 'Agente au guichet de la gare', tr: m('रेलवे स्टेसनको टिकट काउन्टर कर्मचारी', 'མེ་འཁོར་འབབ་ཚུགས་ཀྱི་ཤོག་འཛིན་ཚོང་མཁན།') },
+    voice: { pitch: 1.08, rate: 1, prefer: 'female' },
+    look: { skin: '#D9A37E', skinShade: '#C08965', hair: '#3B2418', hairStyle: 'long', outfit: '#2E4C78', outfitShade: '#1B3558', accent: '#FF9B42', glasses: true },
   },
 };

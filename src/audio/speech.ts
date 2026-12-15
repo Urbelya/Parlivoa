@@ -125,12 +125,28 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
 }
 
 /** Formatage oral et écrit des prix en centimes. */
+const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
+const TENS: Record<number, string> = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' };
+
+/** Nombre en lettres, 0 à 99 (orthographe traditionnelle). */
+export function frenchNumber(n: number): string {
+  if (n < 17) return UNITS[n]!;
+  if (n < 20) return `dix-${UNITS[n - 10]}`;
+  if (n < 70) {
+    const t = Math.floor(n / 10);
+    const u = n % 10;
+    return u === 0 ? TENS[t]! : u === 1 ? `${TENS[t]} et un` : `${TENS[t]}-${UNITS[u]}`;
+  }
+  if (n < 80) return n === 71 ? 'soixante et onze' : `soixante-${frenchNumber(n - 60)}`;
+  if (n === 80) return 'quatre-vingts';
+  return `quatre-vingt-${frenchNumber(n - 80)}`;
+}
+
 export function priceSpoken(cents: number): string {
   const e = Math.floor(cents / 100);
   const c = cents % 100;
-  const NUM: Record<number, string> = { 0: 'zéro', 1: 'un', 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf', 10: 'dix', 20: 'vingt', 30: 'trente', 40: 'quarante', 50: 'cinquante', 60: 'soixante' };
-  const eur = `${NUM[e] ?? e} euro${e > 1 ? 's' : ''}`;
-  return c ? `${eur} ${NUM[c] ?? c}` : eur;
+  const eur = `${e < 100 ? frenchNumber(e) : e} euro${e > 1 ? 's' : ''}`;
+  return c ? `${eur} ${frenchNumber(c)}` : eur;
 }
 export function priceWritten(cents: number): string {
   return `${Math.floor(cents / 100)},${String(cents % 100).padStart(2, '0')} €`;

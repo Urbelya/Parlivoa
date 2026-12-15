@@ -140,7 +140,7 @@ export interface District {
 
 // ===================== Scènes =====================
 
-export type CharacterId = 'camille' | 'thomas' | 'sarah' | 'alex' | 'nora' | 'lea' | 'daniel' | 'momo';
+export type CharacterId = 'camille' | 'thomas' | 'sarah' | 'alex' | 'nora' | 'lea' | 'daniel' | 'karim' | 'ines' | 'momo';
 
 export type CharacterAction =
   | 'idle'
@@ -154,12 +154,19 @@ export type CharacterAction =
   | 'happy'
   | 'show'
   | 'give'
+  | 'point'
   | 'walk';
+
+/** État d'un objet du décor (interprété par le décor de chaque lieu). */
+export type PropState = 'shelf' | 'counter' | 'bag' | 'hidden' | 'customer' | 'table' | 'shown';
+
+/** Lieux disposant d'un décor animé (src/art/scenes). */
+export type SceneSetting = 'bakery' | 'cafe' | 'station';
 
 /** Évènements visuels déclenchés par la scène (objets, caméra…). */
 export type SceneEvent =
   | { kind: 'camera'; shot: 'wide' | 'medium' | 'close' }
-  | { kind: 'prop'; prop: string; state: 'shelf' | 'counter' | 'bag' | 'hidden' | 'customer' }
+  | { kind: 'prop'; prop: string; state: PropState }
   | { kind: 'price'; var: string }
   | { kind: 'sfx'; sound: 'bell' | 'paper' | 'coins' | 'register' };
 
@@ -233,7 +240,9 @@ export interface SceneDef {
   level: Cefr;
   title: Text;
   objectives: Text[];
-  setting: 'bakery';
+  setting: SceneSetting;
+  /** État initial des objets du décor. */
+  stage?: Record<string, PropState>;
   characters: { id: CharacterId; position: 'left' | 'center' | 'right' }[];
   start: string;
   vars: Record<string, number | boolean | string>;

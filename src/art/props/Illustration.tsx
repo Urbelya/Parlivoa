@@ -18,7 +18,10 @@ const DIGITS: Record<string, { n: number; dev: string; tib: string }> = {
 };
 
 export const ILLUSTRATION_KEYS = [
-  'baguette', 'croissant', 'pain-chocolat', 'bread', 'sun', 'moon', 'wave', 'door', 'heart', 'please', 'raise-hand', 'yes', 'no', 'question', 'repeat', 'snail', 'badge', 'handshake', 'cake', 'globe', 'coins', 'give', ...Object.keys(DIGITS),
+  'baguette', 'croissant', 'pain-chocolat', 'bread', 'sun', 'moon', 'wave', 'door', 'heart', 'please', 'raise-hand', 'yes', 'no', 'question', 'repeat', 'snail', 'badge', 'handshake', 'cake', 'globe', 'coins', 'give',
+  'coffee', 'tea', 'hot-chocolate', 'juice', 'water', 'sugar', 'with', 'without', 'table', 'takeaway', 'bill',
+  'where', 'ticket', 'train', 'platform', 'one-way', 'return', 'left', 'right', 'straight', 'toilets', 'clock',
+  ...Object.keys(DIGITS),
 ] as const;
 
 const hand = (x: number, y: number, r = 0, fill = '#C98B62') => (
@@ -211,6 +214,192 @@ const ART: Record<string, ReactNode> = {
     </g>
   ),
 };
+
+const cup = (liquid: string, steam = true) => (
+  <g>
+    {steam && <path d="M42 26 q-6 -8 0 -16 M56 26 q-6 -8 0 -16" stroke="#9AA6B8" strokeWidth="3.5" fill="none" strokeLinecap="round" />}
+    <ellipse cx="48" cy="80" rx="34" ry="7" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+    <path d="M24 36 h48 l-5 40 h-38 Z" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+    <path d="M72 44 c16 0 16 22 0 22" stroke="#C9CED6" strokeWidth="5" fill="none" />
+    <ellipse cx="48" cy="37" rx="23" ry="5" fill={liquid} />
+  </g>
+);
+const arrow = (rot: number, color = T) => (
+  <g transform={`rotate(${rot} 50 50)`}>
+    <rect x="8" y="8" width="84" height="84" rx="18" fill={C} stroke={color} strokeWidth="4" />
+    <path d="M24 50 H70 M56 34 L74 50 L56 66" stroke={color} strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </g>
+);
+
+const ART_MORE: Record<string, ReactNode> = {
+  coffee: cup('#5B3A24'),
+  tea: (
+    <g>
+      {cup('#C98A3A')}
+      <path d="M62 34 L74 12" stroke="#9AA6B8" strokeWidth="2" />
+      <rect x="70" y="6" width="12" height="10" rx="2" fill="#0D9997" />
+    </g>
+  ),
+  'hot-chocolate': (
+    <g>
+      {cup('#7A4A2A')}
+      <ellipse cx="44" cy="35" rx="10" ry="4" fill="#FFF8EE" />
+      <ellipse cx="56" cy="36" rx="8" ry="3.5" fill="#FFF8EE" />
+    </g>
+  ),
+  juice: (
+    <g>
+      <path d="M30 18 h40 l-6 70 h-28 Z" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+      <path d="M32 36 h36 l-4.5 50 h-27 Z" fill={O} />
+      <circle cx="70" cy="22" r="12" fill="#F5C04A" stroke="#E0A020" strokeWidth="2" />
+      <path d="M70 12 v20 M60 22 h20" stroke="#E0A020" strokeWidth="1.5" />
+      <path d="M52 12 L60 36" stroke="#E86A6A" strokeWidth="4" strokeLinecap="round" />
+    </g>
+  ),
+  water: (
+    <g>
+      <rect x="36" y="8" width="14" height="10" rx="2" fill="#2E4C78" />
+      <path d="M34 18 h18 v8 l6 8 v52 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6 v-52 l6 -8 Z" fill="#9CCBE0" />
+      <rect x="28" y="48" width="30" height="16" fill="#FFFFFF" opacity="0.85" />
+      <path d="M66 46 h22 l-4 40 h-14 Z" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2" />
+      <path d="M67 58 h20 l-3 27 h-14 Z" fill="#9CCBE0" />
+    </g>
+  ),
+  sugar: (
+    <g>
+      {[[20, 50], [44, 50], [68, 50], [32, 26], [56, 26]].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x} y={y} width="22" height="22" rx="3" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+          <path d={`M${x! + 4} ${y! + 6} h6`} stroke="#E7E9EF" strokeWidth="2" />
+        </g>
+      ))}
+      <ellipse cx="50" cy="82" rx="38" ry="6" fill="#E7D3AE" />
+    </g>
+  ),
+  with: (
+    <g>
+      <g transform="translate(-14 6) scale(0.8)">{cup('#5B3A24', false)}</g>
+      <circle cx="74" cy="28" r="16" fill={T} />
+      <path d="M74 19 v18 M65 28 h18" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
+      <rect x="62" y="58" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+    </g>
+  ),
+  without: (
+    <g>
+      <g transform="translate(-14 6) scale(0.8)">{cup('#5B3A24', false)}</g>
+      <rect x="62" y="58" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+      <circle cx="72" cy="68" r="20" fill="none" stroke="#E86A6A" strokeWidth="5" />
+      <path d="M58 82 L86 54" stroke="#E86A6A" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  ),
+  table: (
+    <g>
+      <ellipse cx="50" cy="56" rx="40" ry="12" fill="#C98A55" />
+      <rect x="46" y="62" width="8" height="30" fill="#8A5A34" />
+      <rect x="32" y="88" width="36" height="5" rx="2" fill="#8A5A34" />
+      <g transform="translate(26 16) scale(0.5)">{cup('#5B3A24')}</g>
+      <path d="M8 40 v48 M8 62 h16 v26" stroke={N} strokeWidth="5" fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  takeaway: (
+    <g>
+      <path d="M30 26 h40 l-6 62 h-28 Z" fill="#E7CFA6" />
+      <rect x="27" y="18" width="46" height="10" rx="3" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2" />
+      <rect x="33" y="46" width="34" height="14" fill={T} />
+      <path d="M78 54 h16 m-6 -7 l7 7 l-7 7" stroke={O} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  bill: (
+    <g>
+      <path d="M24 10 h52 v80 l-8 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 l-8 6 Z" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2.5" />
+      <path d="M34 26 h24 M34 38 h32 M34 50 h20" stroke="#9AA6B8" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M34 66 h32" stroke={N} strokeWidth="4.5" strokeLinecap="round" />
+      <text x="66" y="62" textAnchor="end" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="12" fill={N}>€</text>
+    </g>
+  ),
+  where: (
+    <g>
+      <rect x="8" y="14" width="84" height="72" rx="10" fill="#DFF2E6" />
+      <path d="M8 60 C30 50 50 70 92 54" stroke="#E7D3AE" strokeWidth="8" fill="none" />
+      <path d="M50 80 C34 60 30 50 30 40 A20 20 0 0 1 70 40 C70 50 66 60 50 80 Z" fill="#E86A6A" />
+      <circle cx="50" cy="40" r="8" fill="#FFFFFF" />
+      <text x="82" y="34" textAnchor="middle" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="22" fill={N}>?</text>
+    </g>
+  ),
+  ticket: (
+    <g transform="rotate(-8 50 50)">
+      <path d="M10 28 h80 v14 a8 8 0 0 0 0 16 v14 h-80 v-14 a8 8 0 0 0 0 -16 Z" fill={C} stroke={T} strokeWidth="4" />
+      <path d="M64 30 v40" stroke={T} strokeWidth="2.5" strokeDasharray="4 4" />
+      <path d="M20 42 h34 M20 54 h26" stroke={N} strokeWidth="4" strokeLinecap="round" />
+      <rect x="70" y="40" width="12" height="20" rx="2" fill={O} />
+    </g>
+  ),
+  train: (
+    <g>
+      <rect x="18" y="14" width="64" height="62" rx="14" fill={T} />
+      <rect x="26" y="24" width="48" height="22" rx="4" fill="#E6F4F8" />
+      <circle cx="32" cy="62" r="5" fill="#F5C04A" />
+      <circle cx="68" cy="62" r="5" fill="#F5C04A" />
+      <rect x="18" y="50" width="64" height="5" fill={O} />
+      <path d="M30 76 L20 92 M70 76 L80 92 M24 86 h52" stroke={N} strokeWidth="4" strokeLinecap="round" />
+    </g>
+  ),
+  platform: (
+    <g>
+      <rect x="6" y="62" width="88" height="14" fill="#C9CED6" />
+      <rect x="6" y="62" width="88" height="4" fill="#F5C04A" />
+      <path d="M6 88 H94 M6 82 H94" stroke="#8A9BB6" strokeWidth="3" />
+      <rect x="60" y="14" width="30" height="30" rx="6" fill="#2E4C78" />
+      <text x="75" y="37" textAnchor="middle" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="22" fill="#FFFFFF">7</text>
+      <rect x="73" y="44" width="4" height="18" fill="#2E4C78" />
+      <circle cx="28" cy="34" r="7" fill="#5C3A28" />
+      <rect x="21" y="41" width="14" height="21" rx="5" fill={O} />
+    </g>
+  ),
+  'one-way': (
+    <g>
+      <rect x="8" y="8" width="84" height="84" rx="18" fill={C} stroke={T} strokeWidth="4" />
+      <circle cx="22" cy="50" r="7" fill={N} />
+      <path d="M30 50 H70 M58 38 L72 50 L58 62" stroke={O} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M80 30 v40" stroke={N} strokeWidth="5" strokeLinecap="round" />
+    </g>
+  ),
+  return: (
+    <g>
+      <rect x="8" y="8" width="84" height="84" rx="18" fill={C} stroke={T} strokeWidth="4" />
+      <path d="M22 38 H72 M62 28 L74 38 L62 48" stroke={O} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M78 64 H28 M38 54 L26 64 L38 74" stroke={T} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  left: arrow(180),
+  right: arrow(0),
+  straight: arrow(-90),
+  toilets: (
+    <g>
+      <rect x="8" y="8" width="84" height="84" rx="18" fill="#2E4C78" />
+      <circle cx="34" cy="28" r="7" fill="#FFFFFF" />
+      <rect x="28" y="38" width="12" height="22" rx="3" fill="#FFFFFF" />
+      <rect x="28" y="58" width="5" height="22" rx="2" fill="#FFFFFF" />
+      <rect x="35" y="58" width="5" height="22" rx="2" fill="#FFFFFF" />
+      <path d="M50 18 V82" stroke="#FFFFFF" strokeWidth="2.5" />
+      <circle cx="66" cy="28" r="7" fill="#FFFFFF" />
+      <path d="M66 36 L56 64 H76 Z" fill="#FFFFFF" />
+      <rect x="60" y="62" width="5" height="18" rx="2" fill="#FFFFFF" />
+      <rect x="67" y="62" width="5" height="18" rx="2" fill="#FFFFFF" />
+    </g>
+  ),
+  clock: (
+    <g>
+      <circle cx="50" cy="50" r="40" fill={C} stroke={N} strokeWidth="5" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect key={i} x="48.5" y="14" width="3" height={i % 3 ? 5 : 9} fill={N} transform={`rotate(${i * 30} 50 50)`} />
+      ))}
+      <path d="M50 50 V24 M50 50 L32 60" stroke={N} strokeWidth="5" strokeLinecap="round" />
+      <circle cx="50" cy="50" r="4" fill="#E86A6A" />
+    </g>
+  ),
+};
+Object.assign(ART, ART_MORE);
 
 for (const [k, d] of Object.entries(DIGITS)) {
   const dots = d.n <= 10 ? d.n : 0;

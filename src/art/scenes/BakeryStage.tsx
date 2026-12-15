@@ -2,32 +2,18 @@
  * Décor animé de la boulangerie — 3 plans (fond, personnage, premier plan) avec effet de profondeur,
  * clients en arrière-plan, objets interactifs (vitrine, sachet, caisse). Piloté par l'état de la scène.
  */
-import type { CharacterAction } from '../../content/types';
+import type { PropState } from '../../content/types';
+import type { StageProps } from './stage';
+import { stageLayer } from './stage';
 import { CHARACTERS } from '../../content/characters';
 import { Person } from '../characters/Person';
 import { Baguette, Croissant, PainChocolat } from '../props/Illustration';
 import { priceWritten } from '../../audio/speech';
 
-export type PropState = 'shelf' | 'counter' | 'bag' | 'hidden' | 'customer';
-export interface BakeryStageProps {
-  shot: 'wide' | 'medium' | 'close';
-  camille: { action: CharacterAction; talking: boolean };
-  props: Record<string, PropState>;
-  price: number | null;
-  onTapItem?: (vocabId: string) => void;
-  paused?: boolean;
-  title: string;
-}
+export type { PropState };
 
-const SHOTS = { wide: 1, medium: 1.18, close: 1.36 };
-
-export function BakeryStage({ shot, camille, props, price, onTapItem, paused, title }: BakeryStageProps) {
-  const s = SHOTS[shot];
-  const layer = (k: number) => ({
-    transform: `scale(${1 + (s - 1) * k})`,
-    transformOrigin: '200px 170px',
-    transition: 'transform 900ms cubic-bezier(0.22,1,0.36,1)',
-  });
+export function BakeryStage({ shot, actor, props, price, onTapItem, paused, title }: StageProps) {
+  const layer = (k: number) => stageLayer(shot, k);
   const bagGone = props.bag === 'customer';
   const tap = (id: string) => (onTapItem ? { onClick: () => onTapItem(id), style: { cursor: 'pointer' } as const, role: 'button', 'aria-label': id } : {});
 
@@ -159,7 +145,7 @@ export function BakeryStage({ shot, camille, props, price, onTapItem, paused, ti
       {/* ===== Plan du personnage ===== */}
       <g style={layer(1)}>
         <svg x="126" y="78" width="148" height="296">
-          <Person look={CHARACTERS.camille.look} action={camille.action} talking={camille.talking} title="Camille" />
+          <Person look={CHARACTERS.camille.look} action={actor.action} talking={actor.talking} title={CHARACTERS.camille.name} />
         </svg>
       </g>
 

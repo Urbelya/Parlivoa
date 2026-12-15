@@ -7,17 +7,18 @@ Date : 15 décembre 2026 · Environnement : conteneur Linux, Node 22.23, Chromiu
 | Vérification | Commande | Résultat |
 |---|---|---|
 | Types (TypeScript strict) | `npm run typecheck` | ✅ 0 erreur |
-| Tests unitaires | `npm test` | ✅ 55 tests réussis, 9 fichiers |
-| Validation du contenu | `npm run validate:content` | ✅ 0 erreur · ⚠️ 286 traductions automatiques, 63 phrases sans audio humain |
-| Build de production + PWA | `npm run build` | ✅ (précache 87 fichiers, 1,8 Mo) · avertissement : bundle principal ~500 Ko |
-| Tests de bout en bout | `npm run test:e2e` | ✅ 10 tests réussis |
+| Tests unitaires | `npm test` | ✅ 60 tests réussis, 10 fichiers |
+| Validation du contenu | `npm run validate:content` | ✅ 0 erreur · ⚠️ 546 traductions automatiques (273 éléments × 2 langues), 108 phrases sans audio humain |
+| Build de production + PWA | `npm run build` | ✅ (précache 87 fichiers, 1,9 Mo) · avertissement : bundle principal ~500 Ko |
+| Tests de bout en bout | `npm run test:e2e` | ✅ 15 tests réussis (dont 5 sur iPhone SE) |
 | Audit des dépendances | `npm audit` | ⚠️ 4 vulnérabilités modérées (`minimatch`, outil de build de workbox, pas dans l'app livrée) |
 
 ## Tests unitaires (Vitest)
 
 - `engine/exercises/check` : normalisation, accents (faute mineure), fautes de frappe, homonymes refusés, phrases à tuiles, mélange déterministe.
 - `engine/srs/fsrs` : R(S,S) ≈ 0,9, stabilité initiale, oubli à la première rencontre, intervalles croissants, pas d'acquisition le même jour, oubli tardif, « difficile » < « bien ».
-- `engine/scene/machine` : parcours idéal, erreur + reformulation + 2e tentative, embranchement (croissant → prix), saisie libre, réponse « mineure », scène terminée figée, variante, interpolation.
+- `engine/scene/machine` : parcours idéal, erreur + reformulation + 2e tentative, embranchement (croissant → prix), saisie libre, réponse « mineure », scène terminée figée, variante, interpolation ; café (prix selon la boisson, embranchement sur place / à emporter, montant erroné refusé, saisie libre) ; gare (aller-retour à 40 €, erreur de quai reformulée).
+- `audio/speech` : nombres et prix en toutes lettres (« un euro quatre-vingts », « soixante et onze »).
 - `engine/progress/learning` + fusion : XP une seule fois par exercice et par jour, erreurs sans pénalité, fin de leçon idempotente, conversation sans aide, rétention, maîtrise non acquise après une seule réponse, XP ≠ niveau de langue, statistiques seulement avec assez de données, régularité, carnet d'erreurs, fusion sans double récompense, conflit de révision, export/import.
 - `engine/progress/path` : parcours recommandé, prise en compte du test de positionnement, seul le contenu disponible.
 - `engine/review/generate` : dimension la plus faible ciblée, options valides, notions de grammaire, toutes les illustrations existent.
@@ -33,6 +34,9 @@ Date : 15 décembre 2026 · Environnement : conteneur Linux, Node 22.23, Chromiu
 4. « Réduire les animations » du système respecté.
 5. Micro refusé : message clair, auto‑évaluation toujours possible, mention « pas de note automatique ».
 6. Hors connexion : après la première visite, l'app, la scène et le dictionnaire s'ouvrent en mode avion.
+7. Scène du café : réponse hors sujet et réaction de Karim, commande, sans sucre, sur place, l’addition, paiement 2,20 € (pièces). **iPhone 13 et SE.**
+8. Scène de la gare : billet pour Lyon, aller-retour, paiement 40 € en **billets de banque**, erreur de quai et reformulation d’Inès, direction, fin. **iPhone 13 et SE.**
+9. Leçons 4 et 5 : introduction, découverte et premier exercice corrigé.
 
 Défaut trouvé et corrigé grâce à ces tests : sur iPhone SE, la rangée de boutons de l'étape de
 paiement débordait et masquait le bouton « Donner » ; la notification « hors connexion » pouvait

@@ -23,13 +23,13 @@ Aucune variable d'environnement n'est nécessaire. Voir [docs/INSTALL_LOCAL.md](
 | Domaine | État |
 |---|---|
 | Identité : logo original (SVG + PNG, toutes variantes), icônes iPhone 180/192/512/1024, écrans de lancement | ✅ |
-| Mascotte Momo (10 états animés, accessoires) et 7 personnages adultes réutilisables (SVG animés) | ✅ |
+| Mascotte Momo (10 états animés, accessoires) et 9 personnages adultes réutilisables (SVG animés) | ✅ |
 | Interface complète en français, népalais, tibétain (népalais/tibétain : traduction **automatique**, badge « AUTO ») | ✅ |
 | Accueil sans compte : langue, objectifs, niveau, alphabet, temps, situations, variété de tibétain, parcours | ✅ |
 | Test de positionnement facultatif (9 questions, recommandation prudente) | ✅ |
-| Carte d'aventure : chapitre 1 (3 quartiers) ; chapitres 2–5 visibles mais **verrouillés, « en préparation »** | ✅ |
-| 3 leçons complètes (52 éléments de vocabulaire, 6 notes, 34 exercices, 9 formats) | ✅ |
-| Scène animée interactive « La boulangerie » + variante (machine à états, embranchements, réactions, paiement en pièces, résumé) | ✅ |
+| Carte d'aventure : chapitre 1 complet (3 quartiers : gare, café, boulangerie) ; chapitres 2–5 visibles mais **verrouillés, « en préparation »** | ✅ |
+| 5 leçons complètes (78 éléments de vocabulaire, 10 notes, 59 exercices, 9 formats) | ✅ |
+| 4 scènes animées interactives : boulangerie (+ variante), café du parc (Karim), guichet de la gare (Inès) — machine à états, embranchements, réactions, paiement en pièces et billets, objets du décor touchables, résumé | ✅ |
 | Correction locale (accents = faute mineure, fautes de frappe tolérées, homonymes refusés) | ✅ |
 | Révisions espacées FSRS‑4.5, séance de révision générée, carnet des erreurs | ✅ |
 | Prononciation : modèle normal/lent, enregistrement local, comparaison, auto‑évaluation (aucun score simulé) | ✅ |

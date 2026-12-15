@@ -13,7 +13,7 @@ export interface PersonProps {
   action?: CharacterAction;
   talking?: boolean;
   look_at?: 'front' | 'left' | 'right';
-  holding?: 'bag' | 'baguette' | null;
+  holding?: 'bag' | 'baguette' | 'cup' | 'ticket' | null;
   muted?: boolean; // figurants d'arrière-plan
   title?: string;
   className?: string;
@@ -24,6 +24,7 @@ function expressionFor(a: CharacterAction): Expression {
     case 'smile':
     case 'wave':
     case 'give':
+    case 'point':
       return 'smile';
     case 'happy':
       return 'happy';
@@ -246,6 +247,18 @@ function Arms({ look, action, holding }: { look: PersonLook; action: CharacterAc
       </g>
     ) : holding === 'baguette' ? (
       <rect x="120" y="150" width="12" height="80" rx="6" fill="#D9A05B" transform="rotate(30 126 190)" />
+    ) : holding === 'cup' ? (
+      <g>
+        <ellipse cx="100" cy="226" rx="30" ry="6" fill="#FFFFFF" />
+        <path d="M86 200 h28 l-3 24 h-22 Z" fill="#FFFFFF" stroke="#C9CED6" strokeWidth="2" />
+        <path d="M114 206 c10 0 10 12 0 12" stroke="#C9CED6" strokeWidth="3" fill="none" />
+        <ellipse cx="100" cy="201" rx="13" ry="3" fill="#7A4A2A" />
+      </g>
+    ) : holding === 'ticket' ? (
+      <g transform="rotate(-6 100 210)">
+        <rect x="76" y="198" width="48" height="24" rx="3" fill="#FFF8EE" stroke="#0D9997" strokeWidth="2" />
+        <path d="M84 206 h22 M84 213 h30" stroke="#10233F" strokeWidth="2" />
+      </g>
     ) : null;
 
   switch (action) {
@@ -257,6 +270,15 @@ function Arms({ look, action, holding }: { look: PersonLook; action: CharacterAc
             <path d="M140 150 C156 130 164 104 162 80 L176 80 C180 108 170 140 152 164 Z" fill={sleeve} />
             <circle cx="170" cy="72" r="11" fill={skin} />
           </g>
+        </g>
+      );
+    case 'point':
+      return (
+        <g>
+          {rightDown}
+          <path d="M54 150 C44 156 34 160 24 160 L24 174 C36 174 48 170 64 164 Z" fill={sleeve} />
+          <circle cx="20" cy="167" r="9" fill={skin} />
+          <rect x="3" y="163" width="14" height="7" rx="3.5" fill={skin} />
         </g>
       );
     case 'give':

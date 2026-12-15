@@ -68,6 +68,36 @@ export const VOCAB: VocabItem[] = [
   v({ id: 'v.euro', fr: 'un euro', pos: 'noun', gender: 'm', article: 'un', plural: 'des euros', image: 'coins', definitionFr: 'La monnaie de la France. 1 € = 100 centimes.', tr: m('युरो', 'ཡུ་རོ།'), tags: ['money'] }),
   v({ id: 'v.centimes', fr: 'des centimes', pos: 'noun', gender: 'm', article: 'des', image: 'coins', tr: m('सेन्टिम (युरोको सयौँ भाग)', 'སེན་ཊིམ། (ཡུ་རོ་གཅིག་གི་བརྒྱ་ཆ་གཅིག)'), tags: ['money'] }),
   v({ id: 'v.voila', fr: 'Voilà', pos: 'interj', image: 'give', definitionFr: 'Pour donner quelque chose : « Voilà votre baguette. »', tr: m('यो लिनुहोस्', 'འདི་གནང་།', { boT: 'di nang' }), tags: ['bakery'] }),
+
+  // ---------- Leçon 4 : au café ----------
+  v({ id: 'v.vous-desirez', fr: 'Vous désirez ?', pos: 'expr', register: 'formal', image: 'question', definitionFr: 'Question du serveur ou du vendeur : « Que voulez-vous ? »', tr: m('तपाईंलाई के चाहियो?', 'ཁྱེད་རང་ལ་ག་རེ་དགོས།'), synonyms: ['Qu’est-ce que je vous sers ?', 'Je vous écoute.'], tags: ['cafe'] }),
+  v({ id: 'v.cafe', fr: 'un café', pos: 'noun', gender: 'm', article: 'un', plural: 'des cafés', image: 'coffee', definitionFr: 'En France, « un café » est un petit café noir (un expresso). C’est aussi le lieu où on le boit.', tr: m('कफी (सानो कप, कालो)', 'ཀ་ཧྥེ། (ཕོར་པ་ཆུང་ཆུང་། ནག་པོ།)'), tags: ['cafe', 'drinks'] }),
+  v({ id: 'v.the', fr: 'un thé', pos: 'noun', gender: 'm', article: 'un', plural: 'des thés', image: 'tea', sayItLike: 'té', tr: m('चिया', 'ཇ།', { boT: 'ja' }), tags: ['cafe', 'drinks'] }),
+  v({ id: 'v.chocolat-chaud', fr: 'un chocolat chaud', pos: 'noun', gender: 'm', article: 'un', image: 'hot-chocolate', tr: m('तातो चकलेट (पेय)', 'ཅོ་ཀོ་ལེཊ་ཚ་པོ། (བཏུང་བ།)'), tags: ['cafe', 'drinks'] }),
+  v({ id: 'v.jus-orange', fr: 'un jus d’orange', pos: 'noun', gender: 'm', article: 'un', image: 'juice', tr: m('सुन्तलाको जुस', 'ཚ་ལུ་མའི་ཁུ་བ།'), tags: ['cafe', 'drinks'] }),
+  v({ id: 'v.eau', fr: 'de l’eau', pos: 'noun', gender: 'f', article: 'de l’', image: 'water', definitionFr: 'On dit « de l’eau » : on ne compte pas l’eau. Une bouteille d’eau, un verre d’eau.', tr: m('पानी', 'ཆུ།', { neT: 'pāni', boT: 'chu' }), tags: ['cafe', 'drinks'] }),
+  v({ id: 'v.je-prends', fr: 'Je prends…', pos: 'expr', image: 'please', definitionFr: 'Pour commander : « Je prends un thé, s’il vous plaît. » Courant et poli.', tr: m('म … लिन्छु', 'ངས་ … ལེན།'), examples: [{ fr: 'Je prends un café, s’il vous plaît.', tr: m('म एउटा कफी लिन्छु, कृपया।', 'ངས་ཀ་ཧྥེ་ཞིག་ལེན། ཐུགས་རྗེ་གཟིགས།') }], tags: ['cafe', 'politeness'] }),
+  v({ id: 'v.sucre', fr: 'du sucre', pos: 'noun', gender: 'm', article: 'du', image: 'sugar', tr: m('चिनी', 'ཀ་ར།', { boT: 'kara' }), tags: ['cafe'] }),
+  v({ id: 'v.avec', fr: 'avec', pos: 'prep', image: 'with', definitionFr: '« Un thé avec du sucre » : le thé + le sucre.', tr: m('सँग / सहित', 'མཉམ་དུ། / ཡོད་པ།'), tags: ['cafe'] }),
+  v({ id: 'v.sans', fr: 'sans', pos: 'prep', image: 'without', definitionFr: '« Un café sans sucre » : pas de sucre. Après « sans », on ne dit pas « du ».', tr: m('बिना', 'མེད་པ།'), tags: ['cafe'] }),
+  v({ id: 'v.sur-place', fr: 'sur place', pos: 'expr', image: 'table', definitionFr: 'Vous restez dans le café pour boire.', tr: m('यहीँ बसेर (पिउने)', 'འདི་རུ་བསྡད་ནས། (འཐུང་རྒྱུ།)'), tags: ['cafe'] }),
+  v({ id: 'v.a-emporter', fr: 'à emporter', pos: 'expr', image: 'takeaway', definitionFr: 'Vous partez avec la boisson (gobelet en carton).', tr: m('लैजानका लागि', 'ཕྱིར་ཁྱེར་རྒྱུ།'), tags: ['cafe'] }),
+  v({ id: 'v.addition', fr: 'L’addition, s’il vous plaît.', pos: 'expr', register: 'formal', image: 'bill', definitionFr: 'Pour demander à payer, au café ou au restaurant.', tr: m('बिल दिनुहोस्, कृपया।', 'རྩིས་ཤོག་གནང་རོགས།'), tags: ['cafe', 'money'] }),
+
+  // ---------- Leçon 5 : à la gare ----------
+  v({ id: 'v.ou-est', fr: 'Où est… ?', pos: 'expr', image: 'where', definitionFr: 'Pour demander l’endroit d’une chose : « Où est le quai ? ». Pour plusieurs choses : « Où sont… ? »', tr: m('… कहाँ छ?', '… ག་པར་ཡོད།'), examples: [{ fr: 'Excusez-moi, où est le quai numéro sept ?', tr: m('माफ गर्नुहोस्, प्लेटफर्म नम्बर सात कहाँ छ?', 'དགོངས་དག མེ་འཁོར་འབབ་སྟེགས་ཨང་བདུན་པ་ག་པར་ཡོད།') }], tags: ['station', 'directions'] }),
+  v({ id: 'v.billet', fr: 'un billet', pos: 'noun', gender: 'm', article: 'un', plural: 'des billets', image: 'ticket', definitionFr: 'Un billet de train. Attention : « un billet », c’est aussi l’argent en papier (un billet de 10 €).', tr: m('टिकट', 'ཤོག་འཛིན།'), tags: ['station'] }),
+  v({ id: 'v.train', fr: 'le train', pos: 'noun', gender: 'm', article: 'le', plural: 'les trains', image: 'train', tr: m('रेल', 'མེ་འཁོར།', { boT: 'mekhor' }), tags: ['station'] }),
+  v({ id: 'v.quai', fr: 'le quai', pos: 'noun', gender: 'm', article: 'le', plural: 'les quais', image: 'platform', sayItLike: 'ké', definitionFr: 'L’endroit où on monte dans le train : « quai numéro sept ».', tr: m('प्लेटफर्म', 'མེ་འཁོར་འབབ་སྟེགས།'), tags: ['station'] }),
+  v({ id: 'v.numero', fr: 'le numéro', pos: 'noun', gender: 'm', article: 'le', image: 'badge', tr: m('नम्बर', 'ཨང་གྲངས།'), tags: ['station', 'numbers'] }),
+  v({ id: 'v.pour', fr: 'pour', pos: 'prep', image: 'one-way', definitionFr: 'Avant la ville où vous allez : « un billet pour Lyon ».', tr: m('… का लागि (जाने ठाउँ)', '… ལ། (འགྲོ་ས།)'), tags: ['station'] }),
+  v({ id: 'v.aller-simple', fr: 'un aller simple', pos: 'noun', gender: 'm', article: 'un', image: 'one-way', definitionFr: 'Un billet pour aller, sans revenir.', tr: m('एकतर्फी टिकट (जाने मात्र)', 'ཕྱོགས་གཅིག་གི་ཤོག་འཛིན། (འགྲོ་རྒྱུ་ཁོ་ན།)'), tags: ['station'] }),
+  v({ id: 'v.aller-retour', fr: 'un aller-retour', pos: 'noun', gender: 'm', article: 'un', image: 'return', definitionFr: 'Un billet pour aller et revenir.', tr: m('जाने-आउने टिकट', 'འགྲོ་ལོག་གི་ཤོག་འཛིན།'), tags: ['station'] }),
+  v({ id: 'v.a-gauche', fr: 'à gauche', pos: 'expr', image: 'left', tr: m('देब्रे तिर', 'གཡོན་ཕྱོགས་སུ།'), tags: ['directions'] }),
+  v({ id: 'v.a-droite', fr: 'à droite', pos: 'expr', image: 'right', tr: m('दाहिने तिर', 'གཡས་ཕྱོགས་སུ།'), tags: ['directions'] }),
+  v({ id: 'v.tout-droit', fr: 'tout droit', pos: 'expr', image: 'straight', sayItLike: 'tou droi', tr: m('सिधा', 'ཐད་ཀར།'), tags: ['directions'] }),
+  v({ id: 'v.toilettes', fr: 'les toilettes', pos: 'noun', gender: 'f', article: 'les', image: 'toilets', definitionFr: 'Toujours au pluriel : « Où sont les toilettes ? »', tr: m('शौचालय', 'གསང་སྤྱོད།'), tags: ['station', 'directions'] }),
+  v({ id: 'v.a-quelle-heure', fr: 'À quelle heure ?', pos: 'expr', image: 'clock', definitionFr: 'Pour demander l’heure d’un départ : « Le train part à quelle heure ? » — « À dix heures. »', tr: m('कति बजे?', 'ཆུ་ཚོད་ག་ཚོད་ལ།'), tags: ['station', 'time'] }),
 ];
 
 export const VOCAB_BY_ID: ReadonlyMap<string, VocabItem> = new Map(VOCAB.map((x) => [x.id, x]));

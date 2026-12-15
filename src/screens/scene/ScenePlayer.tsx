@@ -6,7 +6,8 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { useTranslation } from 'react-i18next';
 import { SCENES_BY_ID, CHARACTERS, VOCAB_BY_ID, type CharacterAction, type SceneDef, type SceneLine } from '../../content';
 import { getNode, initScene, interpolate, sceneReducer, summarize, type SceneEventIn, type SceneState } from '../../engine/scene/machine';
-import { BakeryStage, type PropState } from '../../art/scenes/BakeryStage';
+import { SceneStage } from '../../art/scenes/SceneStage';
+import type { PropState } from '../../content/types';
 import { Momo } from '../../art/Momo';
 import { Button, Confetti, IconButton, SpeakButton, TrText } from '../../components/ui';
 import { Icon } from '../../components/icons';
@@ -30,6 +31,12 @@ export default function ScenePlayer({ id }: { id: string }) {
   return <SceneInner def={def} key={`${id}-${run}`} onRestart={() => setRun((r) => r + 1)} />;
 }
 
+/** Personnage principal : celui qui parle à l'apprenant (premier personnage humain de la scène). */
+function hostOf(def: SceneDef) {
+  const id = def.characters.find((c) => c.id !== 'momo')?.id ?? 'camille';
+  return CHARACTERS[id as keyof typeof CHARACTERS] ?? CHARACTERS.camille;
+}
+
 const fmtSpoken = (name: string, v: number | boolean | string) => (name === 'total' ? priceSpoken(Number(v)) : String(v));
 const fmtWritten = (name: string, v: number | boolean | string) => (name === 'total' ? priceWritten(Number(v)) : String(v));
 
@@ -43,29 +50,30 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
   const [showTr, setShowTr] = useState(settings.showTranslationsByDefault);
   const [slow, setSlow] = useState(false);
   const [talking, setTalking] = useState(false);
-  const [stage, setStage] = useState<{ shot: 'wide' | 'medium' | 'close'; props: Record<string, PropState>; priceVar: string | null }>({
+  const [stage, setStage] = useState<{ shot: 'wide' | 'medium' | 'close'; props: Record<string, PropState>; priceVar: string | null }>(() => ({
     shot: 'wide',
-    props: { baguette: 'shelf', croissant: 'shelf', bag: 'counter' },
+    props: { ...def.stage },
     priceVar: null,
-  });
+  }));
   const [mode, setMode] = useState<'choose' | 'write'>('choose');
   const [result, setResult] = useState<{ xp: number; shards: number; trophies: string[] } | null>(null);
   const logged = useRef(0);
   const node = getNode(def, state.nodeId);
-  const camilleVoice = CHARACTERS.camille.voice;
+  const host = hostOf(def);
+  const hostVoice = host.voice;
 
   const say = useCallback(
     (text: string, rateMul = 1) => {
       if (paused) return;
       void speak(interpolate(text, state.vars, fmtSpoken), {
         rate: (slow ? 0.7 : 1) * rateMul,
-        pitch: camilleVoice.pitch,
-        prefer: camilleVoice.prefer,
+        pitch: hostVoice.pitch,
+        prefer: hostVoice.prefer,
         onStart: () => setTalking(true),
         onEnd: () => setTalking(false),
       });
     },
-    [paused, slow, state.vars, camilleVoice],
+    [paused, slow, state.vars, hostVoice],
   );
 
   // Entrée dans un nœud : évènements visuels, sons, voix.
@@ -126,7 +134,7 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
   useEffect(() => () => stopSpeaking(), []);
   useEffect(() => setMode('choose'), [state.nodeId]);
 
-  const camilleAction: CharacterAction = state.reaction?.action ?? (node.type === 'line' && node.speaker === 'camille' ? node.action ?? 'talk' : node.type === 'pay' ? 'idle' : 'listen');
+  const hostAction: CharacterAction = state.reaction?.action ?? (node.type === 'line' && node.speaker === host.id ? node.action ?? 'talk' : node.type === 'pay' ? 'idle' : 'listen');
 
   const togglePause = () => {
     if (paused) resumeSpeaking();
@@ -155,10 +163,11 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
 
       {/* Scène animée */}
       <div className="relative aspect-[400/300] w-full overflow-hidden bg-cream">
-        <BakeryStage
+        <SceneStage
+          setting={def.setting}
           title={t('scene.stage', { title: def.title.fr })}
           shot={stage.shot}
-          camille={{ action: camilleAction, talking }}
+          actor={{ id: host.id, action: hostAction, talking }}
           props={stage.props}
           price={showPrice && stage.priceVar ? Number(state.vars[stage.priceVar]) : null}
           paused={paused}
@@ -180,7 +189,7 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
       {/* Panneau de dialogue */}
       <section className="flex flex-1 flex-col rounded-t-3xl bg-cream px-4 pb-safe pt-4" aria-live="polite">
         {state.reaction && (
-          <DialogueBubble speaker="Camille" fr={state.reaction.fr} tr={state.reaction.tr} showTr={showTr} vars={state.vars} onReplay={() => say(state.reaction!.fr)} onSlow={() => say(state.reaction!.fr, 0.7)} />
+          <DialogueBubble speaker={host.name} fr={state.reaction.fr} tr={state.reaction.tr} showTr={showTr} vars={state.vars} onReplay={() => say(state.reaction!.fr)} onSlow={() => say(state.reaction!.fr, 0.7)} />
         )}
         {state.feedback && (
           <div className={`mb-3 rounded-2xl p-3 ${state.feedback.grade === 'minor' ? 'bg-[#FFF3CD]' : 'bg-orange-light'}`} role="status">
@@ -200,7 +209,7 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
                 </p>
               </div>
             ) : (
-              <DialogueBubble speaker={CHARACTERS[node.speaker as 'camille']?.name ?? node.speaker} fr={node.fr} tr={node.tr} showTr={showTr} vars={state.vars} onReplay={() => say(node.fr)} onSlow={() => say(node.fr, 0.7)} />
+              <DialogueBubble speaker={CHARACTERS[node.speaker as keyof typeof CHARACTERS]?.name ?? node.speaker} fr={node.fr} tr={node.tr} showTr={showTr} vars={state.vars} onReplay={() => say(node.fr)} onSlow={() => say(node.fr, 0.7)} />
             )}
             <Button block className="mt-auto" onClick={() => { stopSpeaking(); dispatch({ type: 'ADVANCE' }); }}>
               {t('common.continue')}
@@ -211,7 +220,7 @@ function SceneInner({ def, onRestart }: { def: SceneDef; onRestart: () => void }
         {node.type === 'choice' && (
           <div className="flex flex-1 flex-col">
             {!state.reaction && lastLine && (
-              <DialogueBubble compact speaker={CHARACTERS.camille.name} fr={lastLine.fr} tr={lastLine.tr} showTr={showTr} vars={state.vars} onReplay={() => say(lastLine.fr)} onSlow={() => say(lastLine.fr, 0.7)} />
+              <DialogueBubble compact speaker={host.name} fr={lastLine.fr} tr={lastLine.tr} showTr={showTr} vars={state.vars} onReplay={() => say(lastLine.fr)} onSlow={() => say(lastLine.fr, 0.7)} />
             )}
             <p className="mb-2 font-display text-lg font-extrabold text-turquoise-ink">{t('scene.yourTurn')}</p>
             {node.prompt && <TrText tr={node.prompt} as="p" className="mb-2 text-night/80" />}
@@ -342,8 +351,29 @@ const COIN_STYLE: Record<number, { label: string; fill: string; ring: string; r:
   20: { label: '20 c', fill: '#E0B252', ring: '#E0B252', r: 24 },
   10: { label: '10 c', fill: '#E0B252', ring: '#E0B252', r: 22 },
 };
+/** Billets (couleurs inspirées des billets en euros, dessin simplifié original). */
+const NOTE_STYLE: Record<number, { label: string; fill: string; ink: string }> = {
+  500: { label: '5 €', fill: '#C9CED6', ink: '#5B6B84' },
+  1000: { label: '10 €', fill: '#F2B6A8', ink: '#A8483A' },
+  2000: { label: '20 €', fill: '#A9C8E8', ink: '#2E4C78' },
+};
+const moneyLabel = (v: number) => COIN_STYLE[v]?.label ?? NOTE_STYLE[v]?.label ?? priceWritten(v);
 
-function Coin({ v }: { v: number }) {
+function Coin({ v, small }: { v: number; small?: boolean }) {
+  const n = NOTE_STYLE[v];
+  if (n) {
+    const w = small ? 64 : 92;
+    return (
+      <svg viewBox="0 0 92 50" width={w} height={(w * 50) / 92} aria-hidden="true">
+        <rect x="1" y="1" width="90" height="48" rx="5" fill={n.fill} stroke={n.ink} strokeWidth="2" />
+        <circle cx="70" cy="25" r="14" fill="#FFFFFF" opacity="0.45" />
+        <path d="M8 40 h30" stroke={n.ink} strokeWidth="2" opacity="0.5" />
+        <text x="10" y="28" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="18" fill={n.ink}>
+          {n.label}
+        </text>
+      </svg>
+    );
+  }
   const s = COIN_STYLE[v]!;
   return (
     <svg viewBox="-32 -32 64 64" width={s.r * 2} height={s.r * 2} aria-hidden="true">
@@ -385,7 +415,7 @@ function PayPanel({ coins, onPay, onHint, hintVisible, onReplay, onSlow }: { coi
           <button
             key={c}
             type="button"
-            aria-label={COIN_STYLE[c]?.label}
+            aria-label={moneyLabel(c)}
             onClick={() => {
               sfx.coins();
               setGiven([...given, c]);
@@ -398,8 +428,8 @@ function PayPanel({ coins, onPay, onHint, hintVisible, onReplay, onSlow }: { coi
       </div>
       <div className="mt-3 flex min-h-[64px] flex-wrap items-center gap-1 rounded-2xl border-2 border-dashed border-night/25 p-2" aria-live="polite">
         {given.map((c, i) => (
-          <button key={i} type="button" aria-label={`− ${COIN_STYLE[c]?.label}`} onClick={() => setGiven(given.filter((_, j) => j !== i))} className="scale-75">
-            <Coin v={c} />
+          <button key={i} type="button" aria-label={`− ${moneyLabel(c)}`} onClick={() => setGiven(given.filter((_, j) => j !== i))} className="scale-75">
+            <Coin v={c} small />
           </button>
         ))}
         <span className="ml-auto font-display text-xl font-extrabold">{t('scene.yourPayment', { amount: priceWritten(sum) })}</span>
@@ -424,7 +454,7 @@ function SceneIntro({ def, onStart }: { def: SceneDef; onStart: () => void }) {
         <IconButton icon="close" label={t('scene.exit')} onClick={() => navigate('/adventure')} />
       </header>
       <div className="relative mx-4 mt-3 aspect-[400/300] overflow-hidden rounded-3xl">
-        <BakeryStage title={def.title.fr} shot="wide" camille={{ action: 'idle', talking: false }} props={{ baguette: 'shelf', croissant: 'shelf', bag: 'counter' }} price={null} />
+        <SceneStage setting={def.setting} title={def.title.fr} shot="wide" actor={{ id: hostOf(def).id, action: 'idle', talking: false }} props={{ ...def.stage }} price={null} />
       </div>
       <div className="flex flex-1 flex-col px-5 pb-safe pt-5">
         <h1 className="font-display text-3xl font-extrabold" lang="fr">

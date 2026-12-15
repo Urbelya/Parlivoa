@@ -8,7 +8,7 @@ import { VOCAB, VOCAB_BY_ID } from './vocab';
 import { NOTES, NOTES_BY_ID } from './notes';
 import { LESSONS, CHAPTERS } from './lessons';
 import { MISSIONS } from './missions';
-import { BAKERY_1, BAKERY_2 } from './scenes/bakery';
+import { ALL_SCENES } from './scenes';
 import { AUDIO_MANIFEST } from '../audio/manifest';
 
 export interface Report {
@@ -105,7 +105,7 @@ export function validateScene(def: SceneDef, knowledge: Set<string>, r: Report, 
     for (const [from, tos] of edges) if (!canFinish.has(from) && tos.some((t) => canFinish.has(t))) (canFinish.add(from), (changed = true));
   }
   for (const id of reach) if (!canFinish.has(id)) r.errors.push(`${def.id} : impossible de terminer depuis ${id}`);
-  for (const v of def.variants ?? []) if (![BAKERY_1, BAKERY_2].some((s) => s.id === v)) r.errors.push(`${def.id} : variante inconnue ${v}`);
+  for (const v of def.variants ?? []) if (!ALL_SCENES.some((s) => s.id === v)) r.errors.push(`${def.id} : variante inconnue ${v}`);
 }
 
 function gcd(a: number, b: number): number {
@@ -177,7 +177,7 @@ export function validateAll(): Report {
     for (const o of l.objectives) checkTr(`${l.id}/objectif`, o.tr, r, stats);
     for (const id of l.vocab) if (!VOCAB_BY_ID.has(id)) r.errors.push(`${l.id} : vocabulaire inconnu ${id}`);
     for (const id of l.notes) if (!NOTES_BY_ID.has(id)) r.errors.push(`${l.id} : note inconnue ${id}`);
-    if (l.sceneId && ![BAKERY_1, BAKERY_2].some((s) => s.id === l.sceneId)) r.errors.push(`${l.id} : scène inconnue ${l.sceneId}`);
+    if (l.sceneId && !ALL_SCENES.some((s) => s.id === l.sceneId)) r.errors.push(`${l.id} : scène inconnue ${l.sceneId}`);
     if (l.exercises.length < 6) r.errors.push(`${l.id} : moins de 6 exercices`);
     for (const ex of l.exercises) {
       const where = `${l.id}/${ex.id}`;
@@ -211,7 +211,7 @@ export function validateAll(): Report {
       if (ex.type === 'match_pairs' && ex.pairs.length < 3) r.errors.push(`${where} : au moins 3 paires`);
     }
   }
-  for (const s of [BAKERY_1, BAKERY_2]) validateScene(s, knowledge, r, stats);
+  for (const s of ALL_SCENES) validateScene(s, knowledge, r, stats);
   for (const c of CHAPTERS) {
     for (const d of c.districts) {
       for (const id of d.lessonIds) if (!LESSONS.some((l) => l.id === id)) r.errors.push(`${c.id}/${d.id} : leçon inconnue ${id}`);
@@ -225,7 +225,7 @@ export function validateAll(): Report {
   stats.vocab = VOCAB.length;
   stats.lessons = LESSONS.length;
   stats.exercises = exIds.size;
-  stats.scenes = 2;
+  stats.scenes = ALL_SCENES.length;
   const machine = Object.entries(stats).filter(([k]) => k.endsWith('.machine')).reduce((a, [, v]) => a + v, 0);
   if (machine) r.warnings.unshift(`${machine} traductions générées automatiquement, à faire relire par des locuteurs natifs`);
   return r;

@@ -89,7 +89,12 @@ export function App() {
   }, [settings]);
 
   if (!booted) return <Splash />;
-  if (!profile?.onboardedAt && !route.startsWith('/placement')) return <Onboarding />;
+  if (!profile?.onboardedAt && !route.startsWith('/placement')) return (
+      <>
+        <Onboarding />
+        <UpdatePrompt />
+      </>
+    );
 
   let found: { def: RouteDef; params: Record<string, string> } | null = null;
   for (const def of ROUTES) {

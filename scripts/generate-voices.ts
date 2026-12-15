@@ -43,8 +43,6 @@ function totals(def: SceneDef): number[] {
   return [...set].filter((v) => v > 0);
 }
 
-VOCAB.forEach((v) => add(v.fr, 'neutre'));
-LESSONS.forEach((l) => l.exercises.forEach((e) => ('audio' in e ? add(e.audio, 'neutre') : 'text' in e ? add(e.text, 'neutre') : null)));
 for (const def of SCENES) {
   const host = def.characters.find((c) => c.id !== 'momo')?.id ?? 'camille';
   const lines: string[] = [];
@@ -57,6 +55,9 @@ for (const def of SCENES) {
     else add(fr, host);
   }
 }
+// Les répliques des personnages d'abord : une phrase commune garde la voix du personnage.
+VOCAB.forEach((v) => add(v.fr, 'neutre'));
+LESSONS.forEach((l) => l.exercises.forEach((e) => ('audio' in e ? add(e.audio, 'neutre') : 'text' in e ? add(e.text, 'neutre') : null)));
 add('Pardon ? Vous pouvez répéter ?', 'neutre');
 
 const list = [...items.values()];
@@ -64,7 +65,31 @@ const chars = list.reduce((s, i) => s + i.spoken.length, 0);
 console.log(`${list.length} phrases, ${chars} caractères`);
 for (const sp of Object.keys(VOICES)) console.log(`  ${sp} (${VOICES[sp]!.name}) : ${list.filter((i) => i.speaker === sp).length}`);
 
-const dry = process.argv.includes('--dry');
+const dry = process.argv.includes('--dry') || process.argv.includes('--export');
+
+/**
+ * --export : un texte par voix (docs/voices/*.txt) pour générer sur le site ElevenLabs quand l'API
+ * n'est pas disponible. Une phrase par paragraphe, dans cet ordre exact (sert au découpage ensuite).
+ * Les textes trop longs sont coupés en parties d'au plus ~1 800 caractères.
+ */
+if (process.argv.includes('--export')) {
+  mkdirSync('docs/voices', { recursive: true });
+  for (const sp of Object.keys(VOICES)) {
+    const phrases = list.filter((i) => i.speaker === sp).map((i) => (/[.!?…]$/.test(i.spoken) ? i.spoken : `${i.spoken}.`));
+    const parts: string[][] = [[]];
+    for (const ph of phrases) {
+      const cur = parts[parts.length - 1]!;
+      if (cur.join('\n\n').length + ph.length > 1800) parts.push([ph]);
+      else cur.push(ph);
+    }
+    parts.forEach((pt, k) => {
+      const name = `${sp}-${VOICES[sp]!.name}${parts.length > 1 ? `-partie-${k + 1}` : ''}`;
+      writeFileSync(`docs/voices/${name}.txt`, pt.join('\n\n') + '\n');
+      console.log(`docs/voices/${name}.txt : ${pt.length} phrases, ${pt.join('\n\n').length} caractères`);
+    });
+  }
+  process.exit(0);
+}
 const out = 'public/audio';
 mkdirSync(out, { recursive: true });
 const file = (i: Item) => `${i.speaker}-${createHash('sha1').update(`${VOICES[i.speaker]!.id}|${MODEL}|${i.spoken}`).digest('hex').slice(0, 12)}`;

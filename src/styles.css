@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+
+/* Polices auto-hébergées (aucun appel à un CDN tiers, fonctionnement hors connexion). */
+@import '@fontsource/noto-sans/400.css';
+@import '@fontsource/noto-sans/600.css';
+@import '@fontsource/noto-sans/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-serif-tibetan/400.css';
+@import '@fontsource/noto-serif-tibetan/600.css';
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/800.css';
+
+@theme {
+  --color-night: #10233f;
+  --color-night-700: #1b3558;
+  --color-night-500: #2e4c78;
+  --color-night-300: #8a9bb6;
+  --color-turquoise: #0d9997;
+  --color-turquoise-ink: #08706e;
+  --color-turquoise-light: #cdefec;
+  --color-orange: #ff9b42;
+  --color-orange-ink: #a84e07;
+  --color-orange-light: #ffe3c7;
+  --color-cream: #fff8ee;
+  --color-success: #1f7a43;
+  --color-success-light: #d6f2e0;
+  --color-error: #b3261e;
+  --color-error-light: #fbe1de;
+  --color-gold: #f5c04a;
+  --color-sky: #bfe3f2;
+  --color-sand: #f3d9b1;
+  --color-plum: #6b4e9b;
+
+  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Serif Tibetan', system-ui, -apple-system, sans-serif;
+  --font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Serif Tibetan', system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --shadow-soft: 0 6px 20px -8px rgb(16 35 63 / 0.25);
+  --shadow-pop: 0 4px 0 0 rgb(16 35 63 / 0.18);
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --tabbar-h: 68px;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-night);
+  font-family: var(--font-sans);
+  font-size: 17px; /* corps de texte généreux pour un public peu habitué au numérique */
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+}
+
+/* Les écritures devanagari et tibétaine ont besoin de plus d'espace vertical : jamais de troncature. */
+:lang(ne) {
+  line-height: 1.75;
+}
+:lang(bo) {
+  font-family: 'Noto Serif Tibetan', 'Noto Sans', serif;
+  line-height: 2;
+  font-size: 1.08em;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+:lang(bo) .font-display {
+  font-family: 'Noto Serif Tibetan', 'Baloo 2', serif;
+  font-weight: 600;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+button,
+[role='button'] {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.pb-tabbar {
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 16px);
+}
+.pb-safe {
+  padding-bottom: calc(var(--safe-bottom) + 16px);
+}
+
+/* ===== Animations de la bibliothèque (désactivées par prefers-reduced-motion ou réglage) ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.018); }
+}
+@keyframes tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-7deg); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-18deg); }
+  75% { transform: rotate(12deg); }
+}
+@keyframes talk {
+  0%, 100% { transform: scaleY(0.35); }
+  30% { transform: scaleY(1); }
+  60% { transform: scaleY(0.55); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(-1deg); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  40% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-14px) scale(1.1); }
+}
+@keyframes drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0); opacity: 1; }
+  100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
+}
+@keyframes think-dot {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.anim-float { animation: float 4s ease-in-out infinite; }
+.anim-breathe { animation: breathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.anim-tail { animation: tail 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 10% 90%; }
+.anim-blink { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.anim-wave { animation: wave 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: 85% 90%; }
+.anim-talk { animation: talk 0.28s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-bob { animation: bob 3s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.anim-steam { animation: steam 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-drift { animation: drift 18s ease-in-out infinite alternate; }
+.anim-pop { animation: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-think-dot { animation: think-dot 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.sr-only-focusable:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

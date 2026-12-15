@@ -1,0 +1,213 @@
+import type { Chapter, Lesson } from './types';
+import { m, mf } from './helpers';
+
+export const LESSONS: Lesson[] = [
+  {
+    id: 'l.c1.01',
+    chapterId: 'c1',
+    order: 1,
+    level: 'preA1',
+    version: 1,
+    minutes: 10,
+    title: { fr: 'Bonjour, merci, pardon', tr: m('नमस्ते, धन्यवाद, माफ गर्नुहोस्', 'བཀྲ་ཤིས་བདེ་ལེགས། ཐུགས་རྗེ་ཆེ། དགོངས་དག') },
+    objectives: [
+      { fr: 'Saluer et prendre congé poliment.', tr: m('विनम्रतापूर्वक अभिवादन गर्न र बिदा लिन सक्नु।', 'ཡ་རབས་ཀྱིས་འཚམས་འདྲི་དང་ག་ལེར་ཕེབས་ཞུ་ཐུབ་པ།') },
+      { fr: 'Dire que l’on ne comprend pas et demander de répéter.', tr: m('नबुझेको भन्न र फेरि भन्न अनुरोध गर्न सक्नु।', 'གོ་མ་བྱུང་བ་དང་ཡང་བསྐྱར་གསུང་རོགས་ཞུ་ཐུབ་པ།') },
+    ],
+    intro: {
+      setting: 'station',
+      momo: mf(
+        'Tu arrives en ville. Avant tout, il faut savoir saluer, remercier… et dire quand on ne comprend pas. C’est parti !',
+        'तपाईं सहरमा आइपुग्नुभयो। सबैभन्दा पहिले अभिवादन गर्न, धन्यवाद दिन… र नबुझ्दा भन्न जान्नुपर्छ। सुरु गरौँ!',
+        'ཁྱེད་རང་གྲོང་ཁྱེར་དུ་ཕེབས་སོང་། ཐོག་མར་འཚམས་འདྲི་དང་ཐུགས་རྗེ་ཆེ་ཞུ་སྟངས། གོ་མ་བྱུང་ན་ཞུ་སྟངས་ཤེས་དགོས། འགོ་འཛུགས་དང་།',
+      ),
+    },
+    vocab: ['v.bonjour', 'v.bonsoir', 'v.au-revoir', 'v.merci', 'v.svp', 'v.pardon', 'v.je-ne-comprends-pas', 'v.repeter', 'v.lentement'],
+    notes: ['g.vous-tu', 'g.ask-repeat'],
+    exercises: [
+      { id: 'ex.l1.01', type: 'picture_choice', target: 'v.bonjour', options: ['v.bonjour', 'v.bonsoir', 'v.merci'], knowledge: ['v.bonjour'], dimension: 'recognition', skill: 'vocabulary' },
+      { id: 'ex.l1.02', type: 'listen_choice', audio: 'Merci', options: ['Merci', 'Pardon', 'Bonsoir'], answer: 'Merci', knowledge: ['v.merci'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l1.03', type: 'picture_choice', target: 'v.bonsoir', options: ['v.bonjour', 'v.bonsoir', 'v.au-revoir'], knowledge: ['v.bonsoir'], dimension: 'recognition', skill: 'vocabulary' },
+      { id: 'ex.l1.04', type: 'match_pairs', pairs: ['v.bonjour', 'v.merci', 'v.au-revoir', 'v.pardon'], knowledge: ['v.bonjour', 'v.merci', 'v.au-revoir', 'v.pardon'], dimension: 'recognition', skill: 'vocabulary' },
+      {
+        id: 'ex.l1.05',
+        type: 'situation_choice',
+        situation: { fr: 'Quelqu’un vous parle très vite. Vous ne comprenez pas.', tr: m('कसैले तपाईंसँग धेरै छिटो बोल्छ। तपाईंले बुझ्नुभएन।', 'མི་ཞིག་གིས་ཁྱེད་རང་ལ་མགྱོགས་པོ་སྐད་ཆ་བཤད། ཁྱེད་རང་གིས་གོ་མ་སོང་།') },
+        options: [
+          { fr: 'Pardon, plus lentement, s’il vous plaît.', correct: true },
+          { fr: 'Au revoir !', correct: false, why: m('« Au revoir » भनेको बिदा लिनु हो, कुराकानी अन्त्य हुन्छ।', '« Au revoir » ནི་ག་ལེར་ཕེབས་ཞུ་བ་ཡིན། གླེང་མོལ་མཇུག་རྫོགས་འགྲོ།') },
+          { fr: 'Merci beaucoup.', correct: false, why: m('धन्यवाद दिनुले तपाईंले नबुझेको कुरा बताउँदैन।', 'ཐུགས་རྗེ་ཆེ་ཞུས་ན་གོ་མ་སོང་བ་མི་ཤེས།') },
+        ],
+        knowledge: ['v.lentement', 'v.pardon'],
+        dimension: 'context',
+        skill: 'reading',
+      },
+      { id: 'ex.l1.06', type: 'listen_choice', audio: 'Je ne comprends pas.', options: ['Je ne comprends pas.', 'Je m’appelle Momo.', 'Bonne journée.'], answer: 'Je ne comprends pas.', knowledge: ['v.je-ne-comprends-pas'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l1.07', type: 'build_sentence', prompt: m('कृपया फेरि भन्नुहुन्छ?', 'ཡང་བསྐྱར་གསུང་རོགས་གནང་།'), tiles: ['Vous', 'pouvez', 'répéter', 's’il', 'vous', 'plaît', 'merci'], accepted: ['Vous pouvez répéter s’il vous plaît'], knowledge: ['v.repeter'], dimension: 'recall', skill: 'grammar' },
+      {
+        id: 'ex.l1.08',
+        type: 'situation_choice',
+        situation: { fr: 'Il est 20 heures. Vous entrez chez des voisins.', tr: m('बेलुका ८ बजेको छ। तपाईं छिमेकीको घरमा पस्नुहुन्छ।', 'དགོང་མོ་ཆུ་ཚོད་༨ རེད། ཁྱེད་རང་ཁྱིམ་མཚེས་ཀྱི་ནང་ལ་ཕེབས།') },
+        options: [
+          { fr: 'Bonsoir !', correct: true },
+          { fr: 'Bonne journée !', correct: false, why: m('« Bonne journée » दिउँसो बिदा हुँदा भनिन्छ।', '« Bonne journée » ནི་ཉིན་མོ་ག་ལེར་ཕེབས་སྐབས་ཟེར།') },
+          { fr: 'Pardon ?', correct: false, why: m('« Pardon ? » भनेको केही नबुझ्दा सोध्ने हो।', '« Pardon ? » ནི་གོ་མ་སོང་སྐབས་དྲི་བ་ཡིན།') },
+        ],
+        knowledge: ['v.bonsoir'],
+        dimension: 'context',
+        skill: 'reading',
+      },
+      { id: 'ex.l1.09', type: 'repeat', text: 'Bonjour, merci, au revoir.', knowledge: ['v.bonjour', 'v.merci', 'v.au-revoir'], dimension: 'speaking', skill: 'speaking' },
+      { id: 'ex.l1.10', type: 'translate_to_fr', source: m('धन्यवाद', 'ཐུགས་རྗེ་ཆེ།'), accepted: ['Merci', 'Merci beaucoup'], knowledge: ['v.merci'], dimension: 'writing', skill: 'writing' },
+      { id: 'ex.l1.11', type: 'listen_write', audio: 'Bonjour', accepted: ['Bonjour'], knowledge: ['v.bonjour'], dimension: 'writing', skill: 'writing' },
+    ],
+  },
+  {
+    id: 'l.c1.02',
+    chapterId: 'c1',
+    order: 2,
+    level: 'preA1',
+    version: 1,
+    minutes: 12,
+    title: { fr: 'Je me présente', tr: m('मेरो परिचय', 'རང་ངོ་སྤྲོད།') },
+    objectives: [
+      { fr: 'Donner son prénom, son pays et son âge.', tr: m('आफ्नो नाम, देश र उमेर भन्न सक्नु।', 'རང་གི་མིང་དང་ལུང་པ། ལོ་ཚད་བཤད་ཐུབ་པ།') },
+      { fr: 'Comprendre les nombres de 1 à 10.', tr: m('१ देखि १० सम्मका अङ्क बुझ्न सक्नु।', 'གྲངས་ཀ་༡ ནས་༡༠ བར་གོ་ཐུབ་པ།') },
+    ],
+    intro: {
+      setting: 'cafe',
+      momo: mf(
+        'Au café, Thomas veut faire ta connaissance. Apprenons à dire qui tu es !',
+        'क्याफेमा थोमस तपाईंसँग चिनजान गर्न चाहन्छन्। तपाईं को हो भनेर भन्न सिकौँ!',
+        'ཇ་ཁང་དུ་ཐོ་མཱ་ཡིས་ཁྱེད་རང་དང་ངོ་ཤེས་རྒྱུ་འདོད། ཁྱེད་རང་སུ་ཡིན་པ་བཤད་སྟངས་སློབ་དང་།',
+      ),
+    },
+    vocab: ['v.je-m-appelle', 'v.comment-vous-appelez-vous', 'v.enchante', 'v.je-viens-de', 'v.j-ai-ans', 'v.n1', 'v.n2', 'v.n3', 'v.n4', 'v.n5', 'v.n6', 'v.n7', 'v.n8', 'v.n9', 'v.n10', 'v.n20', 'v.n30', 'v.n40'],
+    notes: ['g.present-myself'],
+    exercises: [
+      { id: 'ex.l2.01', type: 'listen_choice', audio: 'Comment vous appelez-vous ?', options: ['Comment vous appelez-vous ?', 'C’est combien ?', 'Ce sera tout ?'], answer: 'Comment vous appelez-vous ?', knowledge: ['v.comment-vous-appelez-vous'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l2.02', type: 'build_sentence', prompt: m('मेरो नाम मोमो हो।', 'ངའི་མིང་ལ་མོ་མོ་ཟེར།'), tiles: ['Je', 'm’appelle', 'Momo', 'suis', 'ans'], accepted: ['Je m’appelle Momo'], knowledge: ['v.je-m-appelle'], dimension: 'recall', skill: 'grammar' },
+      { id: 'ex.l2.03', type: 'picture_choice', target: 'v.n3', options: ['v.n3', 'v.n8', 'v.n6'], knowledge: ['v.n3'], dimension: 'recognition', skill: 'vocabulary' },
+      { id: 'ex.l2.04', type: 'listen_choice', audio: 'sept', options: ['7', '6', '10'], answer: '7', knowledge: ['v.n7'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l2.05', type: 'match_pairs', pairs: ['v.n1', 'v.n2', 'v.n5', 'v.n10'], knowledge: ['v.n1', 'v.n2', 'v.n5', 'v.n10'], dimension: 'recognition', skill: 'vocabulary' },
+      {
+        id: 'ex.l2.06',
+        type: 'fill_blank',
+        before: 'J’',
+        after: ' trente ans.',
+        accepted: ['ai'],
+        choices: ['ai', 'suis', 'm’appelle'],
+        prompt: m('म तीस वर्षको हुँ।', 'ངའི་ལོ་སུམ་ཅུ་ཡིན།'),
+        knowledge: ['v.j-ai-ans'],
+        dimension: 'recall',
+        skill: 'grammar',
+        explain: mf('Pour l’âge, on utilise « avoir » : j’ai 30 ans.', 'उमेरका लागि « avoir » प्रयोग हुन्छ: j’ai 30 ans।', 'ལོ་ཚད་ལ་« avoir » བེད་སྤྱོད་བྱེད། j’ai 30 ans།'),
+      },
+      { id: 'ex.l2.07', type: 'listen_choice', audio: 'quarante', options: ['40', '14', '4'], answer: '40', knowledge: ['v.n40'], dimension: 'listening', skill: 'listening' },
+      {
+        id: 'ex.l2.08',
+        type: 'situation_choice',
+        situation: { fr: 'Thomas dit : « Je m’appelle Thomas. Et vous ? »', tr: m('थोमस भन्छन्: « मेरो नाम थोमस हो। अनि तपाईंको? »', 'ཐོ་མཱ་ཡིས་« ངའི་མིང་ལ་ཐོ་མཱ་ཟེར། ཁྱེད་རང་ལ་ག་རེ་ཞུ། » ཞེས་གསུངས།') },
+        options: [
+          { fr: 'Je m’appelle Dawa. Enchanté !', correct: true },
+          { fr: 'J’ai Dawa.', correct: false, why: m('नामका लागि « je m’appelle » प्रयोग गर्नुहोस्।', 'མིང་ལ་« je m’appelle » བེད་སྤྱོད་གནང་།') },
+          { fr: 'Ce sera tout ?', correct: false, why: m('यो पसलेले सोध्ने प्रश्न हो।', 'འདི་ཚོང་པས་དྲི་བའི་དྲི་བ་ཡིན།') },
+        ],
+        knowledge: ['v.je-m-appelle', 'v.enchante'],
+        dimension: 'context',
+        skill: 'reading',
+      },
+      { id: 'ex.l2.09', type: 'build_sentence', prompt: m('म नेपालबाट आएको हुँ।', 'ང་བལ་ཡུལ་ནས་ཡིན།'), tiles: ['Je', 'viens', 'du', 'Népal', 'ai', 'la'], accepted: ['Je viens du Népal'], knowledge: ['v.je-viens-de', 'v.nepal'], dimension: 'recall', skill: 'grammar' },
+      { id: 'ex.l2.10', type: 'translate_to_fr', source: m('मेरो नाम मोमो हो।', 'ངའི་མིང་ལ་མོ་མོ་ཟེར།'), accepted: ['Je m’appelle Momo', 'Mon nom est Momo', 'Moi, c’est Momo'], knowledge: ['v.je-m-appelle'], dimension: 'writing', skill: 'writing' },
+      { id: 'ex.l2.11', type: 'listen_write', audio: 'dix', accepted: ['dix', '10'], knowledge: ['v.n10'], dimension: 'writing', skill: 'writing' },
+      { id: 'ex.l2.12', type: 'repeat', text: 'Je m’appelle Momo. J’ai trente ans.', knowledge: ['v.je-m-appelle', 'v.j-ai-ans'], dimension: 'speaking', skill: 'speaking' },
+    ],
+  },
+  {
+    id: 'l.c1.03',
+    chapterId: 'c1',
+    order: 3,
+    level: 'A1',
+    version: 1,
+    minutes: 12,
+    title: { fr: 'À la boulangerie', tr: m('बेकरी पसलमा', 'བག་ལེབ་ཚོང་ཁང་དུ།') },
+    objectives: [
+      { fr: 'Commander poliment du pain.', tr: m('विनम्रतापूर्वक पाउरोटी अर्डर गर्न सक्नु।', 'ཡ་རབས་ཀྱིས་བག་ལེབ་ཉོ་ཐུབ་པ།') },
+      { fr: 'Demander un prix et comprendre une réponse simple.', tr: m('मूल्य सोध्न र सजिलो उत्तर बुझ्न सक्नु।', 'གོང་ཚད་དྲི་བ་དང་ལན་སླ་པོ་གོ་ཐུབ་པ།') },
+    ],
+    intro: {
+      setting: 'bakery',
+      momo: mf(
+        'Ça sent bon le pain chaud ! Prépare-toi : à la fin de cette leçon, tu vas commander toi-même à la boulangerie de Camille.',
+        'तातो पाउरोटीको मीठो बास्ना! तयार हुनुहोस्: यो पाठको अन्त्यमा तपाईं आफैँ कामिलको बेकरीमा अर्डर गर्नुहुनेछ।',
+        'བག་ལེབ་དྲོན་པོའི་དྲི་མ་ཞིམ་པོ་འདུག ཚོད་ལྟ་གནང་། སློབ་ཚན་འདིའི་མཇུག་ལ་ཁྱེད་རང་ཉིད་ཀྱིས་ཀ་མི་ཡིའི་བག་ལེབ་ཚོང་ཁང་དུ་ཉོ་རྒྱུ་ཡིན།',
+      ),
+    },
+    vocab: ['v.baguette', 'v.croissant', 'v.pain-chocolat', 'v.je-voudrais', 'v.qu-est-ce-que-je-vous-sers', 'v.ce-sera-tout', 'v.c-est-tout', 'v.c-est-combien', 'v.ca-fait', 'v.euro', 'v.voila'],
+    notes: ['g.un-une', 'g.shop-politeness', 'g.prices'],
+    exercises: [
+      { id: 'ex.l3.01', type: 'picture_choice', target: 'v.baguette', options: ['v.baguette', 'v.croissant', 'v.pain-chocolat'], knowledge: ['v.baguette'], dimension: 'recognition', skill: 'vocabulary' },
+      { id: 'ex.l3.02', type: 'picture_choice', target: 'v.croissant', options: ['v.pain-chocolat', 'v.croissant', 'v.baguette'], knowledge: ['v.croissant'], dimension: 'recognition', skill: 'vocabulary' },
+      {
+        id: 'ex.l3.03',
+        type: 'fill_blank',
+        before: '',
+        after: ' baguette, s’il vous plaît.',
+        accepted: ['une'],
+        choices: ['un', 'une'],
+        prompt: m('एउटा बगेट, कृपया।', 'བག་ལེབ་རིང་པོ་ཞིག ཐུགས་རྗེ་གཟིགས།'),
+        knowledge: ['v.baguette'],
+        dimension: 'recall',
+        skill: 'grammar',
+        explain: mf('« baguette » est féminin : une baguette.', '« baguette » स्त्रीलिङ्ग हो: une baguette।', '« baguette » ནི་མོ་རྟགས་ཡིན། une baguette།'),
+      },
+      { id: 'ex.l3.04', type: 'listen_choice', audio: 'Qu’est-ce que je vous sers ?', options: ['Qu’est-ce que je vous sers ?', 'Comment vous appelez-vous ?', 'Vous pouvez répéter ?'], answer: 'Qu’est-ce que je vous sers ?', knowledge: ['v.qu-est-ce-que-je-vous-sers'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l3.05', type: 'build_sentence', prompt: m('मलाई एउटा क्रोसाँ चाहियो, कृपया।', 'ངར་བག་ལེབ་ཟླ་དབྱིབས་ཞིག་དགོས། ཐུགས་རྗེ་གཟིགས།'), tiles: ['Je', 'voudrais', 'un', 'croissant', 's’il', 'vous', 'plaît', 'une'], accepted: ['Je voudrais un croissant s’il vous plaît'], knowledge: ['v.je-voudrais', 'v.croissant'], dimension: 'recall', skill: 'grammar' },
+      {
+        id: 'ex.l3.06',
+        type: 'situation_choice',
+        situation: { fr: 'La vendeuse vous donne le pain et demande : « Ce sera tout ? ». Vous ne voulez rien d’autre.', tr: m('पसलेले पाउरोटी दिएर सोध्छिन्: « Ce sera tout ? »। तपाईंलाई अरू केही चाहिँदैन।', 'ཚོང་མ་མོས་བག་ལེབ་སྤྲད་ནས་« Ce sera tout ? » ཞེས་དྲིས། ཁྱེད་རང་ལ་གཞན་དགོས་རྒྱུ་མེད།') },
+        options: [
+          { fr: 'Oui, c’est tout, merci.', correct: true },
+          { fr: 'Non, merci.', correct: false, why: m('« Ce sera tout ? » = « यति नै हो? »। सकियो भने « Oui » भन्नुहोस्।', '« Ce sera tout ? » = « དེ་ཙམ་ཡིན་པས། »། མཇུག་རྫོགས་ན་« Oui » ཞེས་ཞུ།') },
+          { fr: 'Je ne sais pas où est la gare.', correct: false, why: m('यो वाक्य स्टेसनको बाटो बारे हो।', 'ཚིག་གྲུབ་འདི་མེ་འཁོར་འབབ་ཚུགས་སྐོར་ཡིན།') },
+        ],
+        knowledge: ['v.ce-sera-tout', 'v.c-est-tout'],
+        dimension: 'context',
+        skill: 'reading',
+        explain: mf('« Ce sera tout ? » veut dire « Vous voulez autre chose ? ». Pour finir : « Oui, c’est tout. »', '« Ce sera tout ? » को अर्थ « अरू केही चाहिन्छ? » हो। सक्न: « Oui, c’est tout. »', '« Ce sera tout ? » ཡི་དོན་ནི་« གཞན་དགོས་སམ། » ཡིན། མཇུག་སྒྲིལ་ན། « Oui, c’est tout. »'),
+      },
+      { id: 'ex.l3.07', type: 'listen_choice', audio: 'Ça fait un euro vingt.', options: ['1,20 €', '2,10 €', '1,02 €'], answer: '1,20 €', knowledge: ['v.ca-fait', 'v.euro'], dimension: 'listening', skill: 'listening' },
+      { id: 'ex.l3.08', type: 'match_pairs', pairs: ['v.baguette', 'v.croissant', 'v.voila', 'v.c-est-combien'], knowledge: ['v.baguette', 'v.croissant', 'v.voila', 'v.c-est-combien'], dimension: 'recognition', skill: 'vocabulary' },
+      { id: 'ex.l3.09', type: 'translate_to_fr', source: m('कति पर्छ?', 'གོང་ག་ཚོད་རེད།'), accepted: ['C’est combien ?', 'Ça coûte combien ?', 'Combien ça coûte ?', 'Ça fait combien ?'], knowledge: ['v.c-est-combien'], dimension: 'writing', skill: 'writing' },
+      { id: 'ex.l3.10', type: 'repeat', text: 'Bonjour, je voudrais une baguette, s’il vous plaît.', knowledge: ['v.je-voudrais', 'v.baguette'], dimension: 'speaking', skill: 'speaking' },
+      { id: 'ex.l3.11', type: 'listen_write', audio: 'un croissant', accepted: ['un croissant'], knowledge: ['v.croissant'], dimension: 'writing', skill: 'writing' },
+    ],
+    sceneId: 'sc.bakery.1',
+  },
+];
+
+export const LESSONS_BY_ID: ReadonlyMap<string, Lesson> = new Map(LESSONS.map((l) => [l.id, l]));
+
+/**
+ * Architecture complète de l'aventure. Seul le chapitre 1 est développé (available: true) ;
+ * les autres sont affichés comme « en préparation », jamais comme disponibles.
+ */
+export const CHAPTERS: Chapter[] = [
+  {
+    id: 'c1',
+    order: 1,
+    level: 'Pré-A1 → A1',
+    available: true,
+    title: { fr: 'Les premiers pas', tr: m('पहिलो पाइला', 'གོམ་པ་དང་པོ།') },
+    districts: [
+      { id: 'd.station', landmark: 'station', x: 20, y: 74, lessonIds: ['l.c1.01'], sceneIds: [], name: { fr: 'La gare', tr: m('रेलवे स्टेसन', 'མེ་འཁོར་འབབ་ཚུགས།') } },
+      { id: 'd.cafe', landmark: 'cafe', x: 64, y: 58, lessonIds: ['l.c1.02'], sceneIds: [], name: { fr: 'Le café du parc', tr: m('पार्कको क्याफे', 'གླིང་ག་ཇ་ཁང་།') } },
+      { id: 'd.bakery', landmark: 'bakery', x: 30, y: 36, lessonIds: ['l.c1.03'], sceneIds: ['sc.bakery.1', 'sc.bakery.2'], name: { fr: 'La boulangerie de Camille', tr: m('कामिलको बेकरी', 'ཀ་མི་ཡིའི་བག་ལེབ་ཚོང་ཁང་།') } },
+    ],
+  },
+  { id: 'c2', order: 2, level: 'A1', available: false, title: { fr: 'La vie quotidienne', tr: m('दैनिक जीवन', 'ཉིན་རེའི་འཚོ་བ།') }, districts: [{ id: 'd.market', landmark: 'market', x: 76, y: 26, lessonIds: [], sceneIds: [], name: { fr: 'Le marché', tr: m('बजार', 'ཁྲོམ།') } }, { id: 'd.bus', landmark: 'bus', x: 84, y: 80, lessonIds: [], sceneIds: [], name: { fr: 'L’arrêt de bus', tr: m('बस बिसौनी', 'སྤྱི་སྤྱོད་རླངས་འཁོར་འགོག་ས།') } }] },
+  { id: 'c3', order: 3, level: 'A1 / A2', available: false, title: { fr: 'Vers l’autonomie', tr: m('आत्मनिर्भरतातर्फ', 'རང་རྐྱ་ཐུབ་པའི་ཕྱོགས་སུ།') }, districts: [{ id: 'd.office', landmark: 'office', x: 52, y: 14, lessonIds: [], sceneIds: [], name: { fr: 'Le quartier des bureaux', tr: m('कार्यालय क्षेत्र', 'ལས་ཁུངས་ཁུལ།') } }, { id: 'd.pharmacy', landmark: 'pharmacy', x: 16, y: 22, lessonIds: [], sceneIds: [], name: { fr: 'La pharmacie', tr: m('औषधि पसल', 'སྨན་ཚོང་ཁང་།') } }] },
+  { id: 'c4', order: 4, level: 'A2 / B1', available: false, title: { fr: 'Créer des liens', tr: m('सम्बन्ध बनाउने', 'འབྲེལ་བ་གསར་བཟོ།') }, districts: [] },
+  { id: 'c5', order: 5, level: 'B1+', available: false, title: { fr: 'Un nouveau monde', tr: m('नयाँ संसार', 'འཇིག་རྟེན་གསར་པ།') }, districts: [] },
+];

@@ -1,0 +1,68 @@
+locuteur	texte
+neutre	Bonjour
+neutre	Bonsoir
+neutre	Salut
+neutre	Au revoir
+neutre	Bonne journée
+neutre	Merci
+neutre	Merci beaucoup
+neutre	s’il vous plaît
+neutre	Excusez-moi
+neutre	Pardon
+neutre	Oui
+neutre	Non
+neutre	Je ne comprends pas
+neutre	Vous pouvez répéter, s’il vous plaît ?
+neutre	Plus lentement, s’il vous plaît
+neutre	D’accord
+neutre	Je m’appelle…
+neutre	Comment vous appelez-vous ?
+neutre	Je suis…
+neutre	Enchanté
+neutre	J’ai … ans
+neutre	Je viens de…
+neutre	le Népal
+neutre	l’Inde
+neutre	le Tibet
+neutre	la France
+neutre	un
+neutre	deux
+neutre	trois
+neutre	quatre
+neutre	cinq
+neutre	six
+neutre	sept
+neutre	huit
+neutre	neuf
+neutre	dix
+neutre	vingt
+neutre	trente
+neutre	quarante
+neutre	une baguette
+neutre	un croissant
+neutre	un pain au chocolat
+neutre	le pain
+neutre	Je voudrais…
+neutre	Qu’est-ce que je vous sers ?
+neutre	Ce sera tout ?
+neutre	C’est tout
+neutre	C’est combien ?
+neutre	Ça fait…
+neutre	un euro
+neutre	des centimes
+neutre	Voilà
+camille	Bonjour ! Qu’est-ce que je vous sers ?
+camille	Très bien. Ce sera tout ?
+camille	Un croissant, voilà !
+camille	Ça fait {total}, s’il vous plaît.
+camille	Merci ! Voilà votre pain. Bonne journée !
+camille	Au revoir, à demain !
+camille	Bonjour ! Ah, c’est vous ! Vous désirez ?
+camille	Voilà. Et avec ceci ?
+camille	Alors… ça fait {total}.
+camille	Merci beaucoup ! Bonne journée !
+neutre	Je ne comprends pas.
+neutre	Bonjour, merci, au revoir.
+neutre	Je m’appelle Momo. J’ai trente ans.
+neutre	Ça fait un euro vingt.
+neutre	Bonjour, je voudrais une baguette, s’il vous plaît.

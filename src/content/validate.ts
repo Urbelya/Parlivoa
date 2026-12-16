@@ -50,7 +50,8 @@ export function validateScene(def: SceneDef, knowledge: Set<string>, r: Report, 
         add(n.id, nextTargets(n.next));
         for (const e of n.expressions ?? []) if (!knowledge.has(e)) r.errors.push(`${where} : expression inconnue ${e}`);
         if (typeof n.next !== 'string' && n.next.length === 0) r.errors.push(`${where} : embranchement vide`);
-        if (!AUDIO_MANIFEST[n.fr]) r.warnings.push(`${where} : pas d’enregistrement humain (synthèse vocale utilisée)`);
+        // Narration non lue à voix haute ; répliques avec {total} : un fichier par montant (scripts/generate-voices.ts).
+        if (n.speaker !== 'narrator' && !n.fr.includes('{') && !AUDIO_MANIFEST[n.fr]) r.warnings.push(`${where} : pas d’enregistrement (synthèse vocale utilisée)`);
         break;
       case 'choice': {
         checkTr(`${where}/hint`, n.hint, r, stats);

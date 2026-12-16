@@ -161,7 +161,7 @@ const bo: Messages = {
   },
   about: {
     title: 'སྐོར།', version: 'པར་གཞི་ {{version}} — ནང་དོན་ {{content}}', free: 'Parlivoa ནི་རིན་མེད་ཡིན། ཞལ་འདེབས་དང་ཁྱབ་བསྒྲགས་མེད།',
-    translations: 'ཡིག་སྒྱུར་གྱི་གནས་སྟངས།', machine: 'འཕྲུལ་ཆས་ཀྱིས་བསྒྱུར།', validated: 'མིས་ཞིབ་བཤེར་བྱས།', audio: 'མིའི་སྒྲ་འཇུག་མ་ཡོང་བར་དུ་སྐད་རྣམས་ཁྱེད་ཀྱི་སྒྲིག་ཆས་ཀྱི་སྐད་སྒྲ་བཟོ་ཆས་སྤྱོད།',
+    translations: 'ཡིག་སྒྱུར་གྱི་གནས་སྟངས།', machine: 'འཕྲུལ་ཆས་ཀྱིས་བསྒྱུར།', validated: 'མིས་ཞིབ་བཤེར་བྱས།', audio: 'མི་སྣ་དང་སྦྱོང་བརྡར་གྱི་སྐད་རྣམས་ནི་ ElevenLabs (elevenlabs.io) ཡིས་བཟོས་པའི་བཟོ་བཅོས་སྐད་ཡིན། Mélanie, Hugo, Mélodie, Paul K། འདི་དག་མིའི་སྒྲ་འཇུག་མིན། སྒྲ་ཡིག་ཆ་མེད་ན་ཁྱེད་ཀྱི་སྒྲིག་ཆས་ཀྱི་སྐད་སྒྲ་བཟོ་ཆས་སྤྱོད།',
     licenses: 'ཆོག་མཆན།', fonts: 'Noto Sans, Noto Sans Devanagari, Noto Serif Tibetan, Baloo 2 ཡིག་གཟུགས། — SIL Open Font License 1.1།', art: 'རི་མོ། མཚོན་རྟགས་སྲོག་ཆགས། མི་སྣ། Parlivoa ཡི་གསར་གཏོད། (SVG)',
     algo: 'བསྐྱར་སྦྱོང་། FSRS-4.5 རྩིས་ཐབས། (open-spaced-repetition, MIT ཆོག་མཆན།)', legalNote: 'Parlivoa ཡི་མིང་དང་མཚོན་རྟགས་ལ་ཁྲིམས་ཀྱི་ཞིབ་བཤེར་ད་དུང་བྱས་མེད།',
   },

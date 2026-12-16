@@ -27,7 +27,13 @@ le cahier des charges n'a pas été reçu ; il n'a donc pas été intégré.
 
 ## Audio
 
-- Aucun fichier audio tiers. Voix : synthèse vocale **du système de l'appareil** (non redistribuée).
+- **Voix des personnages et des exercices** (`public/audio/`, 138 phrases + versions lentes) : voix de synthèse
+  générées par le propriétaire sur **ElevenLabs** (elevenlabs.io), avec des voix de la bibliothèque ElevenLabs
+  (Mélanie – Storyteller, Hugo – Deep French Storyteller, Mélodie, Paul K – Deep Engaging Storyteller).
+  Utilisation soumise aux conditions d'ElevenLabs ; avec le plan gratuit : **attribution obligatoire**
+  (créditée dans « À propos ») et **pas d'usage commercial** — à revoir si Parlivoa devenait payante.
+  Ce ne sont pas des enregistrements humains. Découpage par phrase : scripts/generate-voices.ts (`--import`).
+- Repli : synthèse vocale **du système de l'appareil** (non redistribuée) pour toute phrase sans fichier.
 - Effets sonores : synthétisés à la volée (WebAudio, src/audio/sfx.ts).
 
 ## Algorithmes

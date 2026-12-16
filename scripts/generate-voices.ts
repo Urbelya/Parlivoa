@@ -10,7 +10,7 @@
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { VOCAB } from '../src/content/vocab';
 import { LESSONS } from '../src/content/lessons';
 import { SCENES } from '../src/content';
@@ -65,7 +65,9 @@ const chars = list.reduce((s, i) => s + i.spoken.length, 0);
 console.log(`${list.length} phrases, ${chars} caractères`);
 for (const sp of Object.keys(VOICES)) console.log(`  ${sp} (${VOICES[sp]!.name}) : ${list.filter((i) => i.speaker === sp).length}`);
 
-const dry = process.argv.includes('--dry') || process.argv.includes('--export');
+const importDir = process.argv.includes('--import') ? process.argv[process.argv.indexOf('--import') + 1] : undefined;
+const dry = process.argv.includes('--dry') || process.argv.includes('--export') || !!importDir;
+const exported = (i: Item) => (/[.!?…]$/.test(i.spoken) ? i.spoken : `${i.spoken}.`);
 
 /**
  * --export : un texte par voix (docs/voices/*.txt) pour générer sur le site ElevenLabs quand l'API
@@ -75,7 +77,7 @@ const dry = process.argv.includes('--dry') || process.argv.includes('--export');
 if (process.argv.includes('--export')) {
   mkdirSync('docs/voices', { recursive: true });
   for (const sp of Object.keys(VOICES)) {
-    const phrases = list.filter((i) => i.speaker === sp).map((i) => (/[.!?…]$/.test(i.spoken) ? i.spoken : `${i.spoken}.`));
+    const phrases = list.filter((i) => i.speaker === sp).map(exported);
     const parts: string[][] = [[]];
     for (const ph of phrases) {
       const cur = parts[parts.length - 1]!;
@@ -103,6 +105,31 @@ async function tts(i: Item, path: string) {
   });
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+}
+
+/**
+ * --import <dossier> : découpe les fichiers générés sur le site ElevenLabs (un par voix).
+ * Le dossier contient, pour chaque voix, <voix>.mp3 et <voix>.segments.json
+ * ([{ text, start, end }] dans l'ordre de docs/voices, obtenu par alignement sur une transcription).
+ */
+if (importDir) {
+  for (const sp of Object.keys(VOICES)) {
+    const src = `${importDir}/${sp}.mp3`;
+    if (!existsSync(src)) continue;
+    const segs = JSON.parse(readFileSync(`${importDir}/${sp}.segments.json`, 'utf8')) as { text: string; start: number; end: number }[];
+    const mine = list.filter((i) => i.speaker === sp);
+    if (segs.length !== mine.length) throw new Error(`${sp} : ${segs.length} segments pour ${mine.length} phrases`);
+    mine.forEach((i, k) => {
+      const seg = segs[k]!;
+      if (seg.text !== exported(i)) throw new Error(`${sp} n°${k + 1} : « ${seg.text} » ≠ « ${exported(i)} »`);
+      const d = seg.end - seg.start;
+      const base = `${out}/${file(i)}`;
+      const fade = `afade=t=in:d=0.02,afade=t=out:st=${Math.max(0, d - 0.06).toFixed(3)}:d=0.06`;
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', seg.start.toFixed(3), '-t', d.toFixed(3), '-i', src, '-af', fade, '-ac', '1', '-ar', '44100', '-b:a', '64k', `${base}.mp3`]);
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', `${base}.mp3`, '-filter:a', 'atempo=0.75', '-b:a', '64k', `${base}.slow.mp3`]);
+    });
+    console.log(`${sp} : ${mine.length} phrases découpées`);
+  }
 }
 
 if (!dry) {

@@ -159,7 +159,7 @@ const fr = {
   },
   about: {
     title: 'À propos', version: 'Version {{version}} — contenu {{content}}', free: 'Parlivoa est gratuit, sans abonnement ni publicité.',
-    translations: 'État des traductions', machine: 'générées automatiquement', validated: 'validées par un humain', audio: 'Les voix utilisent pour l’instant la synthèse vocale de ton appareil, en attendant des enregistrements humains.',
+    translations: 'État des traductions', machine: 'générées automatiquement', validated: 'validées par un humain', audio: 'Voix des personnages et des exercices : voix de synthèse générées avec ElevenLabs (elevenlabs.io) — Mélanie, Hugo, Mélodie et Paul K. Ce ne sont pas des enregistrements humains. Sans fichier audio, la synthèse vocale de ton appareil prend le relais.',
     licenses: 'Licences', fonts: 'Polices Noto Sans, Noto Sans Devanagari, Noto Serif Tibetan, Baloo 2 — SIL Open Font License 1.1.', art: 'Illustrations, mascotte et personnages : créations originales Parlivoa (SVG).',
     algo: 'Répétition espacée : algorithme FSRS-4.5 (open-spaced-repetition, licence MIT).', legalNote: 'Le nom et le logo Parlivoa n’ont pas encore fait l’objet d’une vérification juridique.',
   },

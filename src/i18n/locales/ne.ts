@@ -161,7 +161,7 @@ const ne: Messages = {
   },
   about: {
     title: 'बारेमा', version: 'संस्करण {{version}} — सामग्री {{content}}', free: 'Parlivoa निःशुल्क छ, सदस्यता र विज्ञापनबिना।',
-    translations: 'अनुवादको अवस्था', machine: 'स्वचालित रूपमा तयार', validated: 'मानिसद्वारा प्रमाणित', audio: 'मानव रेकर्डिङ नआएसम्म आवाजहरूले तपाईंको उपकरणको वाक् संश्लेषण प्रयोग गर्छन्।',
+    translations: 'अनुवादको अवस्था', machine: 'स्वचालित रूपमा तयार', validated: 'मानिसद्वारा प्रमाणित', audio: 'पात्र र अभ्यासका आवाजहरू ElevenLabs (elevenlabs.io) बाट बनाइएका कृत्रिम आवाज हुन् — Mélanie, Hugo, Mélodie र Paul K। यी मानव रेकर्डिङ होइनन्। अडियो फाइल नभएमा तपाईंको उपकरणको वाक् संश्लेषण प्रयोग हुन्छ।',
     licenses: 'इजाजतपत्र', fonts: 'Noto Sans, Noto Sans Devanagari, Noto Serif Tibetan, Baloo 2 फन्ट — SIL Open Font License 1.1।', art: 'चित्र, मस्कट र पात्रहरू: Parlivoa का मौलिक सिर्जना (SVG)।',
     algo: 'दोहोर्‍याइ प्रणाली: FSRS-4.5 एल्गोरिदम (open-spaced-repetition, MIT इजाजतपत्र)।', legalNote: 'Parlivoa नाम र लोगोको कानुनी जाँच अझै भएको छैन।',
   },

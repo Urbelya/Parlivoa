@@ -73,8 +73,8 @@ Avant de déclarer une tâche terminée : `npm run typecheck && npm test && npm 
 
 ## Identité professionnelle
 
-- Adresse e-mail professionnelle du projet : `UerbelyaAgence@gmail.com`. C'est la **seule** adresse
+- Adresse e-mail professionnelle du projet : `urbelyaagence@gmail.com`. C'est la **seule** adresse
   à utiliser pour le travail sur Parlivoa (auteur des commits Git, contacts dans la documentation,
   LICENSES.md, mentions légales, comptes de services, brouillons d'e-mails).
 - Ne jamais utiliser ni écrire l'adresse personnelle du propriétaire dans le dépôt ou pour le projet.
-- En début de session : `git config user.email "UerbelyaAgence@gmail.com"`.
+- En début de session : `git config user.email "urbelyaagence@gmail.com"`.

@@ -70,3 +70,11 @@ Avant de déclarer une tâche terminée : `npm run typecheck && npm test && npm 
 - Accessibilité : cibles ≥ 44 px, `lang` sur les textes français/népalais/tibétains, contrastes
   vérifiés (src/design/tokens.ts), respect de « réduire les animations ».
 - Pas d'identifiant de modèle d'IA dans les commits ni dans les fichiers du dépôt.
+
+## Identité professionnelle
+
+- Adresse e-mail professionnelle du projet : `UerbelyaAgence@gmail.com`. C'est la **seule** adresse
+  à utiliser pour le travail sur Parlivoa (auteur des commits Git, contacts dans la documentation,
+  LICENSES.md, mentions légales, comptes de services, brouillons d'e-mails).
+- Ne jamais utiliser ni écrire l'adresse personnelle du propriétaire dans le dépôt ou pour le projet.
+- En début de session : `git config user.email "UerbelyaAgence@gmail.com"`.
